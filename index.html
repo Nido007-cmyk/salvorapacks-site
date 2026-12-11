@@ -2166,6 +2166,30 @@
               animation-range: entry calc(var(--i, 0) * 2%) cover 42%;
           }
 
+          /* Transición entre secciones: cada una entra desde el fondo con un leve giro
+             y se aleja al salir. En teléfono se hace pieza a pieza, para no mover bloques enormes. */
+          @media (min-width: 761px) {
+            section.block { perspective: 1800px; }
+            section.block > .wrap {
+                transform-origin: 50% 0;
+                animation: svxSecIn linear both, svxSecOut linear both; animation-timeline: view(), view();
+                animation-range: entry 0% entry 40%, exit 50% exit 100%;
+            }
+          }
+
+          /* Ilustraciones que giran en 3D mientras pasan por la pantalla. */
+          .nido-art, .inside-panel, .pause-page { perspective: 1300px; }
+          .nido-art img, .inside-panel img, .pause-page img {
+              animation: svxTurn linear both; animation-timeline: view(); animation-range: cover 0% cover 100%;
+          }
+
+          /* Cifras que se voltean al entrar, iconos de confianza que giran sobre sí mismos
+             y la tabla de comparación que se levanta. */
+          .figures-in { perspective: 1000px; }
+          .figure { animation: svxFlip linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+          .trust-item svg { animation: svxSpinIn linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+          .compare-scroll { transform-origin: 50% 100%; animation: svxCardIn linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+
           .hero-in > div { animation: svxHeroText linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
           .hero-art { perspective: 1400px; }
           .hero-art img { transform-origin: 50% 0; animation: svxHeroAway linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
@@ -2176,6 +2200,11 @@
       @keyframes svxRiseHead { from { opacity: 0.15; translate: 0 34px; } }
       @keyframes svxCardIn { from { rotate: x 13deg; translate: 0 34px; } }
       @keyframes svxCoverUp { from { rotate: x 34deg; translate: 0 22px; scale: 0.94; } }
+      @keyframes svxSecIn { from { rotate: x 5deg; translate: 0 48px; } }
+      @keyframes svxSecOut { to { scale: 0.972; opacity: 0.78; } }
+      @keyframes svxTurn { from { rotate: y 16deg; } 50% { rotate: y 0deg; } to { rotate: y -12deg; } }
+      @keyframes svxFlip { from { rotate: y -72deg; } }
+      @keyframes svxSpinIn { from { rotate: y 180deg; scale: 0.7; } }
       @keyframes svxHeroText { to { opacity: 0.3; translate: 0 -36px; } }
       @keyframes svxHeroAway { to { rotate: x -10deg; scale: 0.96; opacity: 0.55; } }
     </style>
