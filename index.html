@@ -920,7 +920,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#15222b" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin-normal-300-900.woff2" crossorigin />
-    <link rel="preload" as="image" href="img/ilustracion-carpeta.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="img/ilustracion-carpeta.webp" imagesrcset="img/ilustracion-carpeta.webp 880w, img/ilustracion-carpeta-440.webp 440w" imagesizes="(max-width: 960px) 92vw, 560px" fetchpriority="high" />
     <title>SALVORA PACKS · Official store · Emergency knowledge that works offline</title>
     <link href="/fonts/fonts.css" rel="stylesheet" />
     <style>
@@ -2154,18 +2154,31 @@
           .hero-ctas .btn { transition-property: translate, transform, box-shadow, background, color, border-color; transition-duration: 0.35s; transition-timing-function: var(--ease-out); }
         }
 
-        /* Movimiento ligado al desplazamiento. Lo dibuja el propio navegador,
-           sin código en cada fotograma; donde no existe, todo queda quieto y en su sitio. */
+        /* Escenario 3D para el movimiento al bajar: profundidad y bisagras.
+           Lo usan tanto la versión de la hoja de estilos como el respaldo en código. */
+        .grid { perspective: 1600px; }
+        .grid > .card, .compare-scroll, .covers-grid img { transform-origin: 50% 100%; }
+        .covers-grid { perspective: 1200px; }
+        .nido-art, .inside-panel, .pause-page { perspective: 1300px; }
+        .figures-in { perspective: 1000px; }
+        @media (min-width: 761px) {
+          section.block { perspective: 1800px; }
+          section.block > .wrap { transform-origin: 50% 0; }
+        }
+        @media (min-width: 961px) {
+          .hero-art { perspective: 1400px; }
+          .hero-art img { transform-origin: 50% 0; }
+        }
+
+        /* Movimiento ligado al desplazamiento. Donde el navegador lo sabe hacer (Chrome, Edge)
+           lo dibuja él solo; en Safari y Firefox lo calcula el respaldo en código del final. */
         @supports (animation-timeline: view()) {
           section.block .sec-kicker { animation: svxRise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
           section.block h2 { animation: svxRiseHead linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
 
-          .grid { perspective: 1600px; }
-          .grid > .card { transform-origin: 50% 100%; animation: svxCardIn linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+          .grid > .card { animation: svxCardIn linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
 
-          .covers-grid { perspective: 1200px; }
           .covers-grid img {
-              transform-origin: 50% 100%;
               animation: svxCoverUp linear both; animation-timeline: view();
               animation-range: entry calc(var(--i, 0) * 2%) cover 42%;
           }
@@ -2173,32 +2186,27 @@
           /* Transición entre secciones: cada una entra desde el fondo con un leve giro
              y se aleja al salir. En teléfono se hace pieza a pieza, para no mover bloques enormes. */
           @media (min-width: 761px) {
-            section.block { perspective: 1800px; }
             section.block > .wrap {
-                transform-origin: 50% 0;
                 animation: svxSecIn linear both, svxSecOut linear both; animation-timeline: view(), view();
                 animation-range: entry 0% entry 40%, exit 50% exit 100%;
             }
           }
 
           /* Ilustraciones que giran en 3D mientras pasan por la pantalla. */
-          .nido-art, .inside-panel, .pause-page { perspective: 1300px; }
           .nido-art img, .inside-panel img, .pause-page img {
               animation: svxTurn linear both; animation-timeline: view(); animation-range: cover 0% cover 100%;
           }
 
           /* Cifras que se voltean al entrar, iconos de confianza que giran sobre sí mismos
              y la tabla de comparación que se levanta. */
-          .figures-in { perspective: 1000px; }
           .figure { animation: svxFlip linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
           .trust-item svg { animation: svxSpinIn linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
-          .compare-scroll { transform-origin: 50% 100%; animation: svxCardIn linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+          .compare-scroll { animation: svxCardIn linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
 
           /* Al salir del arranque, el texto sube y la ilustración se inclina hacia el fondo. Solo en ordenador. */
           @media (min-width: 961px) {
             .hero-in > div { animation: svxHeroText linear both; animation-timeline: view(); animation-range: exit 0% exit 90%; }
-            .hero-art { perspective: 1400px; }
-            .hero-art img { transform-origin: 50% 0; animation: svxHeroAway linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+            .hero-art img { animation: svxHeroAway linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
           }
         }
       }
@@ -4312,6 +4320,87 @@
       })();
     </script>
     <script id="sv-estudio-js">
+      /* Respaldo del movimiento al bajar para Safari y Firefox, que aún no tienen
+         animation-timeline. Calcula lo mismo que las animaciones de la hoja de estilos,
+         en requestAnimationFrame y solo al desplazarse. Toca rotate, translate, scale
+         y opacity, nunca el tamaño ni la posición, así que nada empuja el contenido. */
+      (function () {
+        var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+        if (mq("(prefers-reduced-motion: reduce)")) return;
+        var sup = function (d) { return !!(window.CSS && CSS.supports && CSS.supports(d)); };
+        if (sup("animation-timeline: view()") || !sup("rotate: x 1deg")) return;
+        var cl = function (p) { return p < 0 ? 0 : p > 1 ? 1 : p; };
+        var px = function (v) { return v.toFixed(1) + "px"; };
+        var items = [], wide = false, desk = false;
+        var add = function (sel, fn, need) {
+          Array.prototype.forEach.call(document.querySelectorAll(sel), function (el, i) {
+            items.push({ el: el, fn: fn, i: i, need: need || 0, top: 0, h: 0, last: "" });
+          });
+        };
+        /* g da el avance de cada tramo de la línea de tiempo «view()», de 0 a 1. */
+        add("section.block .sec-kicker", function (g) { var p = g.entry(0, 0.55); return [null, "0 " + px(18 * (1 - p)), null, p]; });
+        add("section.block h2", function (g) { var p = g.entry(0, 0.7); return [null, "0 " + px(34 * (1 - p)), null, 0.15 + 0.85 * p]; });
+        add(".grid > .card", function (g) { var p = g.entry(0, 0.75); return ["x " + (13 * (1 - p)).toFixed(2) + "deg", "0 " + px(34 * (1 - p)), null, null]; });
+        add(".compare-scroll", function (g) { var p = g.entry(0, 0.6); return ["x " + (13 * (1 - p)).toFixed(2) + "deg", "0 " + px(34 * (1 - p)), null, null]; });
+        add(".covers-grid img", function (g, it) {
+          var s = it.i * 0.02 * g.m, e = 0.42 * (g.V + g.H), p = cl((g.V - g.top - s) / (e - s));
+          return ["x " + (34 * (1 - p)).toFixed(2) + "deg", "0 " + px(22 * (1 - p)), (0.94 + 0.06 * p).toFixed(4), null];
+        });
+        add("section.block > .wrap", function (g) {
+          var a = g.entry(0, 0.4), b = g.exit(0.5, 1);
+          return ["x " + (5 * (1 - a)).toFixed(2) + "deg", "0 " + px(48 * (1 - a)), (1 - 0.028 * b).toFixed(4), 1 - 0.22 * b];
+        }, 1);
+        add(".nido-art img, .inside-panel img, .pause-page img", function (g) {
+          var c = g.cover(0, 1), r = c < 0.5 ? 16 * (1 - 2 * c) : -12 * (2 * c - 1);
+          return ["y " + r.toFixed(2) + "deg", null, null, null];
+        });
+        add(".figure", function (g) { var p = g.entry(0, 0.8); return ["y " + (-72 * (1 - p)).toFixed(2) + "deg", null, null, null]; });
+        add(".trust-item svg", function (g) { var p = g.entry(0.1, 0.9); return ["y " + (180 * (1 - p)).toFixed(2) + "deg", null, (0.7 + 0.3 * p).toFixed(4), null]; });
+        add(".hero-in > div", function (g) { var p = g.exit(0, 0.9); return [null, "0 " + px(-36 * p), null, 1 - 0.7 * p]; }, 2);
+        add(".hero-art img", function (g) { var p = g.exit(0, 1); return ["x " + (-10 * p).toFixed(2) + "deg", null, (1 - 0.04 * p).toFixed(4), null]; }, 2);
+        if (!items.length) return;
+
+        var KEYS = ["rotate", "translate", "scale", "opacity"];
+        var clear = function (it) { KEYS.forEach(function (k) { it.el.style[k] = ""; }); it.last = ""; };
+        var on = function (it) { return it.need === 0 || (it.need === 1 && wide) || (it.need === 2 && desk); };
+        var paint = function () {
+          var V = window.innerHeight, y = window.scrollY || window.pageYOffset;
+          items.forEach(function (it) {
+            if (!on(it)) { if (it.last) clear(it); return; }
+            var top = it.top - y, H = it.h, m = Math.min(H, V) || 1;
+            var g = {
+              V: V, H: H, top: top, m: m,
+              entry: function (a, b) { return cl(((V - top) / m - a) / (b - a)); },
+              exit: function (a, b) { return cl((((H <= V ? 0 : V - H) - top) / m - a) / (b - a)); },
+              cover: function (a, b) { return cl(((V - top) / (V + H) - a) / (b - a)); }
+            };
+            var v = it.fn(g, it), key = v.join("|");
+            if (key === it.last) return;
+            it.last = key;
+            it.el.style.rotate = v[0] && !/ -?0\.00deg$/.test(v[0]) ? v[0] : "";
+            it.el.style.translate = v[1] && v[1] !== "0 0.0px" && v[1] !== "0 -0.0px" ? v[1] : "";
+            it.el.style.scale = v[2] && v[2] !== "1.0000" ? v[2] : "";
+            it.el.style.opacity = v[3] !== null && v[3] < 0.999 ? v[3].toFixed(3) : "";
+          });
+        };
+        /* Mide con los elementos en su sitio de verdad: quita lo que puso, lee y vuelve a pintar. */
+        var measure = function () {
+          wide = mq("(min-width: 761px)"); desk = mq("(min-width: 961px)");
+          var y = window.scrollY || window.pageYOffset;
+          items.forEach(clear);
+          items.forEach(function (it) { var r = it.el.getBoundingClientRect(); it.top = r.top + y; it.h = r.height; });
+          paint();
+        };
+        var tick = false, mtick = 0;
+        var onScroll = function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; paint(); }); } };
+        var later = function () { clearTimeout(mtick); mtick = setTimeout(function () { requestAnimationFrame(measure); }, 120); };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", later, { passive: true });
+        window.addEventListener("load", later);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+        if ("ResizeObserver" in window) new ResizeObserver(later).observe(document.body);
+        measure();
+      })();
       /* Capa de estudio. La estrella brújula del arranque en 3D real (WebGL, sin
          librerías) y los botones del arranque que se acercan al cursor.
          Con «reducir movimiento», ahorro de datos o sin WebGL no se carga nada
