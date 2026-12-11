@@ -2242,6 +2242,142 @@
       @keyframes svxSpinIn { from { rotate: y 180deg; scale: 0.7; } }
       @keyframes svxHeroText { to { opacity: 0.3; translate: 0 -36px; } }
       @keyframes svxHeroAway { to { rotate: x -10deg; scale: 0.96; } }
+
+      /* ---------- 28. Portadas siempre a la vista y más vida en teléfono ---------- */
+      /* La portada ya no se apaga nunca. La página de dentro aparece encima de ella, así que si
+         esa página aún no ha llegado (el iPhone baja tarde las imágenes diferidas) se sigue viendo
+         la portada y no un hueco del color del papel. */
+      .card:hover .cm-cover, .card:focus-within .cm-cover, .card.show-inside .cm-cover { opacity: 1; }
+      .card-media .cm-tag-r { left: auto; right: 10px; }
+      /* Mientras llega la portada, el marco ya tiene el azul tinta de las portadas, con un brillo
+         que lo recorre: se lee como algo que carga, nunca como un bloque vacío. */
+      .card-media { background: #15222b; }
+      .card-media::before {
+          content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+          background: linear-gradient(105deg, rgba(230, 200, 119, 0) 30%, rgba(230, 200, 119, 0.16) 50%, rgba(230, 200, 119, 0) 70%) #15222b;
+          background-size: 250% 100%; transition: opacity 0.35s ease;
+      }
+      .card-media.is-ready::before { opacity: 0; }
+      .card-media > img { z-index: 0; }
+
+      /* Cifras en oro con relieve. */
+      .figure b {
+          background: linear-gradient(180deg, #f4dfa0 0%, var(--gold-bright) 45%, var(--gold) 100%);
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      body.light .figure b { background-image: linear-gradient(180deg, #b8862e 0%, var(--gold-bright) 55%, var(--gold-deep) 100%); }
+      .figure b span { color: transparent; }
+
+      /* Iconos de confianza en medallones dorados. */
+      .trust-item svg {
+          box-sizing: content-box; padding: 11px; border-radius: 50%;
+          background: radial-gradient(circle at 35% 30%, rgba(230, 200, 119, 0.32), rgba(201, 162, 75, 0.07) 72%);
+          box-shadow: 0 0 0 1px var(--line-gold), 0 10px 20px -12px rgba(0, 0, 0, 0.55);
+      }
+      body.light .trust-item svg { background: radial-gradient(circle at 35% 30%, rgba(255, 250, 235, 0.95), rgba(201, 162, 75, 0.16) 75%); }
+
+      /* Mosaico de La Colección en teléfono: dos cintas de portadas que pasan en sentidos
+         contrarios. Las arma el código solo con movimiento; sin él queda la rejilla de siempre. */
+      .covers-grid.is-marquee { display: block; padding: 12px 0 10px; overflow: hidden; }
+      .covers-grid.is-marquee .cv-row {
+          overflow: hidden; padding: 2px 0 8px;
+          -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      }
+      .covers-grid.is-marquee .cv-row + .cv-row { margin-top: 4px; }
+      .covers-grid.is-marquee .cv-track { display: flex; gap: 10px; width: max-content; padding-left: 10px; }
+      .covers-grid.is-marquee img { width: 39vw; max-width: 210px; flex: none; }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .card-media:not(.is-ready)::before { animation: svLoad 1.4s linear infinite; }
+
+        /* Arranque: una luz de oro y cobre que se mueve despacio detrás del titular. */
+        .hero::before {
+            content: ""; position: absolute; inset: -25% -35%; z-index: 0; pointer-events: none;
+            background:
+              radial-gradient(38% 30% at 22% 28%, rgba(230, 200, 119, 0.22), rgba(230, 200, 119, 0) 70%),
+              radial-gradient(32% 28% at 78% 58%, rgba(184, 115, 51, 0.17), rgba(184, 115, 51, 0) 70%),
+              radial-gradient(30% 26% at 46% 88%, rgba(201, 162, 75, 0.15), rgba(201, 162, 75, 0) 70%);
+            animation: svAurora 16s ease-in-out infinite alternate;
+        }
+        body.light .hero::before {
+            background:
+              radial-gradient(38% 30% at 22% 28%, rgba(201, 162, 75, 0.26), rgba(201, 162, 75, 0) 70%),
+              radial-gradient(32% 28% at 78% 58%, rgba(184, 115, 51, 0.2), rgba(184, 115, 51, 0) 70%),
+              radial-gradient(30% 26% at 46% 88%, rgba(230, 200, 119, 0.3), rgba(230, 200, 119, 0) 70%);
+        }
+        /* Motas de luz que suben despacio por el arranque. Las pone el código, sin texto. */
+        .sv-motes { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .sv-motes i {
+            position: absolute; bottom: -12px; width: var(--s, 4px); height: var(--s, 4px); border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 236, 180, 0.95), rgba(230, 200, 119, 0) 70%);
+            box-shadow: 0 0 8px rgba(230, 200, 119, 0.6); opacity: 0;
+            animation: svMote var(--t, 14s) linear var(--d, 0s) infinite;
+        }
+        body.light .sv-motes i { background: radial-gradient(circle, rgba(176, 120, 30, 1), rgba(176, 120, 30, 0.35) 45%, rgba(176, 120, 30, 0) 72%); box-shadow: 0 0 10px rgba(184, 134, 46, 0.55); }
+        /* En teléfono y tableta la ilustración respira, como una cámara que se acerca despacio. */
+        @media (max-width: 960px) {
+          .hero-art img { animation: svKen 15s ease-in-out 1.4s infinite alternate; }
+        }
+
+        /* Botones dorados principales: un destello pasa solo de vez en cuando, también sin ratón. */
+        @media (hover: none) {
+          .hero-ctas .btn-gold::after, .featured-buy .btn-gold::after, .sv-bar .btn-gold::after { animation: svSheen 5.5s ease-in-out 2s infinite; }
+        }
+
+        /* Tarjetas al entrar: la portada se asienta desde un poco más cerca y, en pantallas
+           táctiles, una luz la cruza una vez. Con ratón ya hay reflejo al pasar por encima. */
+        .rv .card.reveal:not(.in) .cm-cover { transform: scale(1.1); }
+        @media (hover: none) {
+        .card-media::after {
+            content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            background: linear-gradient(110deg, rgba(255, 240, 205, 0) 35%, rgba(255, 240, 205, 0.34) 50%, rgba(255, 240, 205, 0) 65%);
+            transform: translateX(-130%);
+        }
+        .card.in .card-media::after { animation: svSweep 1.25s cubic-bezier(0.3, 0.6, 0.2, 1) 0.35s both; }
+        }
+
+        /* Los medallones de confianza lanzan un anillo al aparecer. */
+        .trust-item.in svg { animation: svRing 1.3s ease-out 0.2s 1 both; }
+
+        /* Cifras: un brillo recorre el oro cada pocos segundos. */
+        .figure b { background-size: 100% 240%; animation: svGleam 6s ease-in-out infinite; }
+
+        /* La Colección: una luz dorada da la vuelta al marco. */
+        .featured { position: relative; isolation: isolate; }
+        .featured::before {
+            content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 0;
+            background: conic-gradient(from var(--sv-a, 0deg), rgba(230, 200, 119, 0) 0deg, rgba(230, 200, 119, 0) 250deg, rgba(240, 214, 140, 0.95) 315deg, rgba(230, 200, 119, 0) 360deg);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: svOrbit 7s linear infinite;
+        }
+        body.light .featured::before { background: conic-gradient(from var(--sv-a, 0deg), rgba(122, 74, 15, 0) 0deg, rgba(122, 74, 15, 0) 250deg, rgba(184, 134, 46, 0.95) 315deg, rgba(122, 74, 15, 0) 360deg); }
+        .featured > * { position: relative; z-index: 1; }
+
+        .covers-grid.is-marquee .cv-track { animation: svMarquee 48s linear infinite; }
+        .covers-grid.is-marquee .cv-b .cv-track { animation-duration: 56s; animation-direction: reverse; }
+        .covers-grid.is-paused .cv-track { animation-play-state: paused; }
+      }
+      @property --sv-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+      @keyframes svMote {
+        0% { transform: translate3d(0, 0, 0); opacity: 0; }
+        12% { opacity: 0.9; }
+        80% { opacity: 0.55; }
+        100% { transform: translate3d(var(--x, 20px), -92vh, 0); opacity: 0; }
+      }
+      @keyframes svOrbit { to { --sv-a: 360deg; } }
+      @keyframes svLoad { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+      @keyframes svAurora { from { transform: translate3d(-5%, -3%, 0) rotate(-4deg); } to { transform: translate3d(5%, 4%, 0) rotate(6deg); } }
+      @keyframes svKen { from { scale: 1; translate: 0 0; } to { scale: 1.08; translate: -2% -1.5%; } }
+      @keyframes svSheen { 0%, 72% { left: -80%; } 100% { left: 135%; } }
+      @keyframes svSweep { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+      @keyframes svRing {
+        0% { box-shadow: 0 0 0 1px var(--line-gold), 0 0 0 0 rgba(230, 200, 119, 0.55), 0 10px 20px -12px rgba(0, 0, 0, 0.55); }
+        100% { box-shadow: 0 0 0 1px var(--line-gold), 0 0 0 16px rgba(230, 200, 119, 0), 0 10px 20px -12px rgba(0, 0, 0, 0.55); }
+      }
+      @keyframes svGleam { 0%, 70% { background-position: 0 100%; } 85% { background-position: 0 0; } 100% { background-position: 0 100%; } }
+      @keyframes svMarquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 5px)); } }
     </style>
   </head>
   <body>
@@ -2630,7 +2766,7 @@
           <h2><span data-l="en">The three we would hand you first</span><span data-l="es">Los tres que te entregaríamos primero</span></h2>
           <div class="grid">
             <article class="card reveal">
-              <div class="card-media"><img class="cm-cover" src="img/portada-esencial.webp" srcset="img/portada-esencial.webp 720w, img/portada-esencial-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of the Essential Pack, the starter pack of emergency basics" data-alt-en="Cover of the Essential Pack, the starter pack of emergency basics" data-alt-es="Portada del Paquete Esencial, el pack de inicio con lo básico de emergencia" /></div>
+              <div class="card-media"><img class="cm-cover" src="img/portada-esencial.webp" srcset="img/portada-esencial.webp 720w, img/portada-esencial-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of the Essential Pack, the starter pack of emergency basics" data-alt-en="Cover of the Essential Pack, the starter pack of emergency basics" data-alt-es="Portada del Paquete Esencial, el pack de inicio con lo básico de emergencia" /><img class="cm-inside" src="img/interior-esencial.webp" srcset="img/interior-esencial.webp 720w, img/interior-esencial-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="450" loading="lazy" decoding="async" alt="A real page from the Essential Pack readable edition" aria-hidden="true" /><span class="cm-tag"><span data-l="en">Inside</span><span class="lg-sep"> · </span><span data-l="es">Por dentro</span></span></div>
               <div class="card-top"><span class="card-kind"><span data-l="en">Starter pack</span><span data-l="es">Pack de inicio</span></span><span class="langs"><span>EN</span><span>ES</span><span>PT</span></span></div>
               <h3 data-l="en">Essential Pack</h3>
               <p class="es-name" data-l="es">Paquete Esencial</p>
@@ -2643,7 +2779,7 @@
                           <p class="card-install"><a href="producto/paquete-esencial.html"><span data-l="en">See the Essential Pack page</span><span data-l="es">Ver la página del Paquete Esencial</span></a></p>
             </article>
             <article class="card reveal">
-              <div class="card-media"><img class="cm-cover" src="img/portada-emergencias.webp" srcset="img/portada-emergencias.webp 720w, img/portada-emergencias-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of Home Emergencies, the star pack on fire, gas, water and home safety" data-alt-en="Cover of Home Emergencies, the star pack on fire, gas, water and home safety" data-alt-es="Portada de Emergencias en casa, el pack estrella de fuego, gas, agua y seguridad en el hogar" /><span class="cm-tag"><span data-l="en">Star pack</span><span data-l="es">Pack estrella</span></span></div>
+              <div class="card-media"><img class="cm-cover" src="img/portada-emergencias.webp" srcset="img/portada-emergencias.webp 720w, img/portada-emergencias-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of Home Emergencies, the star pack on fire, gas, water and home safety" data-alt-en="Cover of Home Emergencies, the star pack on fire, gas, water and home safety" data-alt-es="Portada de Emergencias en casa, el pack estrella de fuego, gas, agua y seguridad en el hogar" /><span class="cm-tag"><span data-l="en">Star pack</span><span data-l="es">Pack estrella</span></span><img class="cm-inside" src="img/interior-emergencias.webp" srcset="img/interior-emergencias.webp 720w, img/interior-emergencias-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="450" loading="lazy" decoding="async" alt="A real page from the Home Emergencies readable edition" aria-hidden="true" /><span class="cm-tag cm-tag-r"><span data-l="en">Inside</span><span class="lg-sep"> · </span><span data-l="es">Por dentro</span></span></div>
               <div class="card-top"><span class="card-kind"><span data-l="en">Guide pack</span><span data-l="es">Pack de guías</span></span><span class="langs"><span>EN</span><span>ES</span><span>PT</span></span></div>
               <h3 data-l="en">Home Emergencies</h3>
               <p class="es-name" data-l="es">Emergencias en casa</p>
@@ -2656,7 +2792,7 @@
               <p class="card-install"><a href="producto/emergencias-en-casa.html"><span data-l="en">Read two full guides as a sample</span><span data-l="es">Lee dos guías enteras de muestra</span></a></p>
             </article>
             <article class="card reveal">
-              <div class="card-media"><img class="cm-cover" src="img/portada-coleccion.webp" srcset="img/portada-coleccion.webp 720w, img/portada-coleccion-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of The Complete Collection: 20 packs and 957 guides, 371 in English, 371 in Spanish and 215 in Portuguese" data-alt-en="Cover of The Complete Collection: 20 packs and 957 guides, 371 in English, 371 in Spanish and 215 in Portuguese" data-alt-es="Portada de La Colección completa: 20 packs y 957 guías, 371 en inglés, 371 en español y 215 en portugués" /></div>
+              <div class="card-media"><img class="cm-cover" src="img/portada-coleccion.webp" srcset="img/portada-coleccion.webp 720w, img/portada-coleccion-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of The Complete Collection: 20 packs and 957 guides, 371 in English, 371 in Spanish and 215 in Portuguese" data-alt-en="Cover of The Complete Collection: 20 packs and 957 guides, 371 in English, 371 in Spanish and 215 in Portuguese" data-alt-es="Portada de La Colección completa: 20 packs y 957 guías, 371 en inglés, 371 en español y 215 en portugués" /><img class="cm-inside" src="img/interior-desastres.webp" srcset="img/interior-desastres.webp 720w, img/interior-desastres-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="450" loading="lazy" decoding="async" alt="A real page from the Natural Disasters readable edition" aria-hidden="true" /><span class="cm-tag"><span data-l="en">Inside</span><span class="lg-sep"> · </span><span data-l="es">Por dentro</span></span></div>
               <div class="card-top"><span class="card-kind"><span data-l="en">Everything</span><span data-l="es">Todo</span></span><span class="langs"><span>EN</span><span>ES</span><span>PT</span></span></div>
               <h3 data-l="en">The Complete Collection</h3>
               <p class="es-name" data-l="es">La Colección completa</p>
@@ -3998,6 +4134,7 @@
         /* On touch screens there is no hover: tapping a cover shows
            the real page inside, tapping again brings the cover back. */
         document.querySelectorAll(".card-media").forEach(function (m) {
+          if (!m.querySelector(".cm-inside")) return;
           m.addEventListener("click", function () {
             var card = m.closest(".card");
             if (card) card.classList.toggle("show-inside");
@@ -4072,14 +4209,23 @@
               if (!en.isIntersecting) return;
               var card = en.target;
               peekIO.unobserve(card);
-              card.classList.add("show-inside");
-              card._peekTimer = setTimeout(function () { card.classList.remove("show-inside"); }, 1600);
+              /* The inside page shows only once it has really arrived: until then the
+                 cover stays, so a slow phone never sees an empty frame. */
+              var page = card.querySelector(".cm-inside");
+              var show = function () {
+                if (card._peekCancel) return;
+                card.classList.add("show-inside");
+                card._peekTimer = setTimeout(function () { card.classList.remove("show-inside"); }, 1600);
+              };
+              if (page.complete && page.naturalWidth) show();
+              else { page.loading = "eager"; page.addEventListener("load", show, { once: true }); }
             });
           }, { threshold: 0.35 });
           document.querySelectorAll(".card .card-media").forEach(function (m) {
             var card = m.closest(".card");
-            if (!card) return;
+            if (!card || !m.querySelector(".cm-inside")) return;
             card.addEventListener("pointerdown", function () {
+              card._peekCancel = true;
               peekIO.unobserve(card);
               if (card._peekTimer) { clearTimeout(card._peekTimer); card._peekTimer = null; }
             }, { passive: true });
@@ -4593,6 +4739,87 @@
           hero.addEventListener("pointerleave", function () { tx = 0; ty = 0; });
         }
         go();
+      })();
+    </script>
+    <script id="sv-vida-js">
+      /* Portadas siempre a la vista y el mosaico en movimiento. */
+      (function () {
+        var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+        var reduced = mq("(prefers-reduced-motion: reduce)");
+        var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+
+        /* El marco de cada tarjeta deja de brillar en cuanto su portada está dibujada. */
+        each(".card-media", function (m) {
+          var img = m.querySelector(".cm-cover");
+          var ready = function () { m.classList.add("is-ready"); };
+          if (!img || (img.complete && img.naturalWidth)) { ready(); return; }
+          img.addEventListener("load", ready, { once: true });
+          img.addEventListener("error", ready, { once: true });
+        });
+
+        /* Motas de luz en el arranque, solo con movimiento. */
+        var hero = document.querySelector(".hero");
+        if (hero && !reduced) {
+          var box = document.createElement("div");
+          box.className = "sv-motes"; box.setAttribute("aria-hidden", "true");
+          for (var k = 0; k < 16; k++) {
+            var m = document.createElement("i");
+            var r = function (a, b) { return a + Math.random() * (b - a); };
+            m.style.left = r(2, 98).toFixed(1) + "%";
+            m.style.setProperty("--s", r(4, 9).toFixed(1) + "px");
+            m.style.setProperty("--t", r(11, 22).toFixed(1) + "s");
+            m.style.setProperty("--d", (-r(0, 20)).toFixed(1) + "s");
+            m.style.setProperty("--x", r(-50, 50).toFixed(0) + "px");
+            box.appendChild(m);
+          }
+          hero.insertBefore(box, hero.firstChild);
+        }
+
+        if (!("IntersectionObserver" in window)) return;
+
+        /* Las imágenes diferidas empiezan a bajar con pantalla y media de margen, no al
+           asomar por el borde. En iPhone la carga diferida esperaba demasiado. */
+        var early = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            early.unobserve(en.target);
+            en.target.loading = "eager";
+          });
+        }, { rootMargin: "1400px 0px" });
+        each('img[loading="lazy"]', function (img) { early.observe(img); });
+
+        /* Mosaico de La Colección en teléfono: dos cintas que pasan despacio. Se arma solo
+           cuando el mosaico se acerca, y se para cuando no se ve. */
+        var grid = document.querySelector(".covers-grid");
+        if (!grid || reduced || !mq("(max-width: 620px)")) return;
+        var build = function () {
+          var imgs = Array.prototype.slice.call(grid.querySelectorAll("img"));
+          if (imgs.length < 4) return;
+          var half = Math.ceil(imgs.length / 2);
+          var row = function (list, cls) {
+            var r = document.createElement("div"); r.className = "cv-row " + cls;
+            var t = document.createElement("div"); t.className = "cv-track";
+            list.forEach(function (img) { img.loading = "eager"; t.appendChild(img); });
+            list.forEach(function (img) {
+              var c = img.cloneNode(true);
+              c.alt = ""; c.setAttribute("aria-hidden", "true");
+              c.removeAttribute("data-alt-en"); c.removeAttribute("data-alt-es");
+              t.appendChild(c);
+            });
+            r.appendChild(t); return r;
+          };
+          grid.appendChild(row(imgs.slice(0, half), "cv-a"));
+          grid.appendChild(row(imgs.slice(half), "cv-b"));
+          grid.classList.add("is-marquee");
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { grid.classList.toggle("is-paused", !en.isIntersecting); });
+          }).observe(grid);
+        };
+        var near = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (en) { return en.isIntersecting; })) return;
+          near.disconnect(); build();
+        }, { rootMargin: "1600px 0px" });
+        near.observe(grid);
       })();
     </script>
   </body>
