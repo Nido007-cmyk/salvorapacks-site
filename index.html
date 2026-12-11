@@ -23,14 +23,15 @@
     <meta property="og:title" content="SALVORA PACKS · Official store · Emergency knowledge that works offline" />
     <meta property="og:description" content="SALVORA PACKS: emergency knowledge packs we checked line by line against official sources. They work with no connection at all. No accounts, no subscriptions, no DRM. You download once and the files are yours." />
     <meta property="og:url" content="https://salvorapacks.com/" />
-    <meta property="og:image" content="https://salvorapacks.com/img/ilustracion-carpeta.webp" />
-    <meta property="og:image:width" content="880" />
-    <meta property="og:image:height" content="587" />
+    <meta property="og:image" content="https://salvorapacks.com/img/og-salvora.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Illustration of an open emergency binder with checklists, a first aid pouch, flashlight, water bottle, blanket and radio, under a gold compass star" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SALVORA PACKS · Official store · Emergency knowledge that works offline" />
     <meta name="twitter:description" content="SALVORA PACKS: emergency knowledge packs we checked line by line against official sources. They work with no connection at all. No accounts, no subscriptions, no DRM. You download once and the files are yours." />
-    <meta name="twitter:image" content="https://salvorapacks.com/img/ilustracion-carpeta.webp" />
+    <meta name="twitter:image" content="https://salvorapacks.com/img/og-salvora.jpg" />
     <meta name="twitter:image:alt" content="Illustration of an open emergency binder with checklists, a first aid pouch, flashlight, water bottle, blanket and radio, under a gold compass star" />
     <script type="application/ld+json">
 {
@@ -922,7 +923,224 @@
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin-normal-300-900.woff2" crossorigin />
     <link rel="preload" as="image" href="img/ilustracion-carpeta.webp" imagesrcset="img/ilustracion-carpeta.webp 880w, img/ilustracion-carpeta-440.webp 440w" imagesizes="(max-width: 960px) 92vw, 560px" fetchpriority="high" />
     <title>SALVORA PACKS · Official store · Emergency knowledge that works offline</title>
-    <link href="/fonts/fonts.css" rel="stylesheet" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sourcesans3-latin-normal-400.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sourcesans3-latin-normal-600.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/spectral-latin-normal-700.woff2" crossorigin />
+    <!-- Las fuentes van escritas aquí (copia de /fonts/fonts.css) para no esperar una petición más antes de pintar. -->
+    <style>
+      /* Mientras llegan las fuentes, el texto sale con una letra del sistema ajustada a sus mismas medidas,
+         así que al cambiar de letra nada se mueve de sitio (medidas comparando el ancho real de los textos de la página). */
+      @font-face {
+        font-family: 'Source Sans 3 Fallback'; font-weight: 400;
+        src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans');
+        size-adjust: 93.5%; ascent-override: 109.52%; descent-override: 42.78%; line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Source Sans 3 Fallback'; font-weight: 600;
+        src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Liberation Sans Bold');
+        size-adjust: 89%; ascent-override: 115.06%; descent-override: 44.94%; line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Source Sans 3 Fallback'; font-weight: 700 900;
+        src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Liberation Sans Bold');
+        size-adjust: 91.3%; ascent-override: 112.16%; descent-override: 43.81%; line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Fraunces Fallback'; font-weight: 300 900;
+        src: local('Georgia');
+        size-adjust: 87.2%; ascent-override: 112.16%; descent-override: 29.24%; line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Spectral Fallback'; font-weight: 400;
+        src: local('Georgia');
+        size-adjust: 100.3%; ascent-override: 105.58%; descent-override: 46.16%; line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Spectral Fallback'; font-weight: 600 900;
+        src: local('Georgia Bold'), local('Georgia-Bold');
+        size-adjust: 89.9%; ascent-override: 117.8%; descent-override: 51.5%; line-gap-override: 0%;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: italic;
+        font-weight: 300 900;
+        font-display: swap;
+        src: url(/fonts/fraunces-latin-ext-italic-300-900.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: italic;
+        font-weight: 300 900;
+        font-display: swap;
+        src: url(/fonts/fraunces-latin-italic-300-900.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 300 900;
+        font-display: swap;
+        src: url(/fonts/fraunces-latin-ext-normal-300-900.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 300 900;
+        font-display: swap;
+        src: url(/fonts/fraunces-latin-normal-300-900.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-ext-normal-400.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-normal-400.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-ext-normal-600.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-normal-600.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-ext-normal-700.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-normal-700.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-ext-italic-400.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-italic-400.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-ext-normal-400.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-normal-400.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-ext-normal-500.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-normal-500.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-ext-normal-600.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-normal-600.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-ext-normal-700.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-normal-700.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+    </style>
     <style>
       /* ---------- Variables de marca ---------- */
       :root {
@@ -944,9 +1162,9 @@
           --text-dim: #b3c0c6;
           --text-faint: #8a9ea8;
           --radius: 10px;
-          --serif: "Spectral", Georgia, "Times New Roman", serif;
-          --display: "Fraunces", "Spectral", Georgia, serif;
-          --sans: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+          --serif: "Spectral", "Spectral Fallback", Georgia, "Times New Roman", serif;
+          --display: "Fraunces", "Fraunces Fallback", "Spectral", Georgia, serif;
+          --sans: "Source Sans 3", "Source Sans 3 Fallback", "Segoe UI", Helvetica, Arial, sans-serif;
         }
       /* =====================================================================
          Diseño y movimiento (PR 2). Todo lo que se mueve usa transform y
@@ -2153,16 +2371,17 @@
       .hero-star svg { transition: opacity 0.9s ease; }
       .hero-star.gl-on .hero-star-gl { opacity: 1; }
       /* En ordenador la estrella pasa por delante de la esquina de la ilustración, como un sello. */
-      @media (min-width: 961px) { .hero-star.gl-on { z-index: 2; top: 10px; right: 8px; width: 270px; height: 270px; } }
+      @media (min-width: 961px) { html.sv-gl .hero-star, .hero-star.gl-on { z-index: 2; top: 10px; right: 8px; width: 270px; height: 270px; } }
       .hero-star.gl-on svg { opacity: 0; }
       /* En teléfono la estrella en 3D se dibuja con fuerza y tapaba el titular:
          se queda pequeña en la esquina, junto a la primera línea, y detrás del texto. */
       @media (max-width: 620px) {
-        .hero-star.gl-on { z-index: 0; top: 2px; right: 4px; width: 92px; height: 92px; }
-        .hero:has(.hero-star.gl-on) .hero-voice { padding-right: 84px; }
+        html.sv-gl .hero-star, .hero-star.gl-on { z-index: 0; top: 2px; right: 4px; width: 92px; height: 92px; }
+        html.sv-gl .hero .hero-voice, .hero:has(.hero-star.gl-on) .hero-voice { padding-right: 84px; }
       }
       @media (min-width: 621px) and (max-width: 960px) {
-        .hero-star.gl-on { z-index: 0; top: 14px; right: 20px; width: 140px; height: 140px; }
+        html.sv-gl .hero-star, .hero-star.gl-on { z-index: 0; top: 14px; right: 20px; width: 140px; height: 140px; }
+        html.sv-gl .hero .hero-voice, html.sv-gl .hero h1,
         .hero:has(.hero-star.gl-on) .hero-voice, .hero:has(.hero-star.gl-on) h1 { padding-right: 150px; }
       }
       .hero-star.gl-on::before {
@@ -2242,7 +2461,255 @@
       @keyframes svxSpinIn { from { rotate: y 180deg; scale: 0.7; } }
       @keyframes svxHeroText { to { opacity: 0.3; translate: 0 -36px; } }
       @keyframes svxHeroAway { to { rotate: x -10deg; scale: 0.96; } }
+
+      /* ---------- 28. Portadas siempre a la vista y más vida en teléfono ---------- */
+      /* La portada ya no se apaga nunca. La página de dentro aparece encima de ella, así que si
+         esa página aún no ha llegado (el iPhone baja tarde las imágenes diferidas) se sigue viendo
+         la portada y no un hueco del color del papel. */
+      .card:hover .cm-cover, .card:focus-within .cm-cover, .card.show-inside .cm-cover { opacity: 1; }
+      .card-media .cm-tag-r { left: auto; right: 10px; }
+      /* Mientras llega la portada, el marco ya tiene el azul tinta de las portadas, con un brillo
+         que lo recorre: se lee como algo que carga, nunca como un bloque vacío. */
+      .card-media { background: #15222b; }
+      .card-media::before {
+          content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+          background: linear-gradient(105deg, rgba(230, 200, 119, 0) 30%, rgba(230, 200, 119, 0.16) 50%, rgba(230, 200, 119, 0) 70%) #15222b;
+          background-size: 250% 100%; transition: opacity 0.35s ease;
+      }
+      .card-media.is-ready::before { opacity: 0; }
+      .card-media > img { z-index: 0; }
+
+      /* Cifras en oro con relieve. */
+      .figure b {
+          background: linear-gradient(180deg, #f4dfa0 0%, var(--gold-bright) 45%, var(--gold) 100%);
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      body.light .figure b { background-image: linear-gradient(180deg, #b8862e 0%, var(--gold-bright) 55%, var(--gold-deep) 100%); }
+      .figure b span { color: transparent; }
+
+      /* Iconos de confianza en medallones dorados. */
+      .trust-item svg {
+          box-sizing: content-box; padding: 11px; border-radius: 50%;
+          background: radial-gradient(circle at 35% 30%, rgba(230, 200, 119, 0.32), rgba(201, 162, 75, 0.07) 72%);
+          box-shadow: 0 0 0 1px var(--line-gold), 0 10px 20px -12px rgba(0, 0, 0, 0.55);
+      }
+      body.light .trust-item svg { background: radial-gradient(circle at 35% 30%, rgba(255, 250, 235, 0.95), rgba(201, 162, 75, 0.16) 75%); }
+
+      /* Mosaico de La Colección en teléfono: dos cintas de portadas que pasan en sentidos
+         contrarios. Las arma el código solo con movimiento; sin él queda la rejilla de siempre. */
+      .covers-grid.is-marquee { display: block; padding: 12px 0 10px; overflow: hidden; }
+      .covers-grid.is-marquee .cv-row {
+          overflow: hidden; padding: 2px 0 8px;
+          -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      }
+      .covers-grid.is-marquee .cv-row + .cv-row { margin-top: 4px; }
+      .covers-grid.is-marquee .cv-track { display: flex; gap: 10px; width: max-content; padding-left: 10px; }
+      .covers-grid.is-marquee img { width: 39vw; max-width: 210px; flex: none; }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .card-media:not(.is-ready)::before { animation: svLoad 1.4s linear infinite; }
+
+        /* Arranque: una luz de oro y cobre que se mueve despacio detrás del titular.
+           Se agranda con scale y no con márgenes negativos, para que no cuente como salto al cargar. */
+        .hero::before {
+            content: ""; position: absolute; inset: 0; scale: 1.7 1.5; z-index: 0; pointer-events: none;
+            background:
+              radial-gradient(38% 30% at 22% 28%, rgba(230, 200, 119, 0.22), rgba(230, 200, 119, 0) 70%),
+              radial-gradient(32% 28% at 78% 58%, rgba(184, 115, 51, 0.17), rgba(184, 115, 51, 0) 70%),
+              radial-gradient(30% 26% at 46% 88%, rgba(201, 162, 75, 0.15), rgba(201, 162, 75, 0) 70%);
+            animation: svAurora 16s ease-in-out infinite alternate;
+        }
+        body.light .hero::before {
+            background:
+              radial-gradient(38% 30% at 22% 28%, rgba(201, 162, 75, 0.26), rgba(201, 162, 75, 0) 70%),
+              radial-gradient(32% 28% at 78% 58%, rgba(184, 115, 51, 0.2), rgba(184, 115, 51, 0) 70%),
+              radial-gradient(30% 26% at 46% 88%, rgba(230, 200, 119, 0.3), rgba(230, 200, 119, 0) 70%);
+        }
+        /* Motas de luz que suben despacio por el arranque. Las pone el código, sin texto. */
+        .sv-motes { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .sv-motes i {
+            position: absolute; bottom: -12px; width: var(--s, 4px); height: var(--s, 4px); border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 236, 180, 0.95), rgba(230, 200, 119, 0) 70%);
+            box-shadow: 0 0 8px rgba(230, 200, 119, 0.6); opacity: 0;
+            animation: svMote var(--t, 14s) linear var(--d, 0s) infinite;
+        }
+        body.light .sv-motes i { background: radial-gradient(circle, rgba(176, 120, 30, 1), rgba(176, 120, 30, 0.35) 45%, rgba(176, 120, 30, 0) 72%); box-shadow: 0 0 10px rgba(184, 134, 46, 0.55); }
+        /* En teléfono y tableta la ilustración respira, como una cámara que se acerca despacio. */
+        @media (max-width: 960px) {
+          .hero-art img { animation: svKen 15s ease-in-out 1.4s infinite alternate; }
+        }
+
+        /* Botones dorados principales: un destello pasa solo de vez en cuando, también sin ratón. */
+        @media (hover: none) {
+          .hero-ctas .btn-gold::after, .featured-buy .btn-gold::after, .sv-bar .btn-gold::after { animation: svSheen 5.5s ease-in-out 2s infinite; }
+        }
+
+        /* Tarjetas al entrar: la portada se asienta desde un poco más cerca y, en pantallas
+           táctiles, una luz la cruza una vez. Con ratón ya hay reflejo al pasar por encima. */
+        .rv .card.reveal:not(.in) .cm-cover { transform: scale(1.1); }
+        @media (hover: none) {
+        .card-media::after {
+            content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+            background: linear-gradient(110deg, rgba(255, 240, 205, 0) 35%, rgba(255, 240, 205, 0.34) 50%, rgba(255, 240, 205, 0) 65%);
+            transform: translateX(-130%);
+        }
+        .card.in .card-media::after { animation: svSweep 1.25s cubic-bezier(0.3, 0.6, 0.2, 1) 0.35s both; }
+        }
+
+        /* Los medallones de confianza lanzan un anillo al aparecer. */
+        .trust-item.in svg { animation: svRing 1.3s ease-out 0.2s 1 both; }
+
+        /* Cifras: un brillo recorre el oro cada pocos segundos. */
+        .figure b { background-size: 100% 240%; animation: svGleam 6s ease-in-out infinite; }
+
+        /* La Colección: una luz dorada da la vuelta al marco. */
+        .featured { position: relative; isolation: isolate; }
+        .featured::before {
+            content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 0;
+            background: conic-gradient(from var(--sv-a, 0deg), rgba(230, 200, 119, 0) 0deg, rgba(230, 200, 119, 0) 250deg, rgba(240, 214, 140, 0.95) 315deg, rgba(230, 200, 119, 0) 360deg);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            animation: svOrbit 7s linear infinite;
+        }
+        body.light .featured::before { background: conic-gradient(from var(--sv-a, 0deg), rgba(122, 74, 15, 0) 0deg, rgba(122, 74, 15, 0) 250deg, rgba(184, 134, 46, 0.95) 315deg, rgba(122, 74, 15, 0) 360deg); }
+        .featured > * { position: relative; z-index: 1; }
+
+        .covers-grid.is-marquee .cv-track { animation: svMarquee 48s linear infinite; }
+        .covers-grid.is-marquee .cv-b .cv-track { animation-duration: 56s; animation-direction: reverse; }
+        .covers-grid.is-paused .cv-track { animation-play-state: paused; }
+      }
+      @property --sv-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+      @keyframes svMote {
+        0% { transform: translate3d(0, 0, 0); opacity: 0; }
+        12% { opacity: 0.9; }
+        80% { opacity: 0.55; }
+        100% { transform: translate3d(var(--x, 20px), -92vh, 0); opacity: 0; }
+      }
+      @keyframes svOrbit { to { --sv-a: 360deg; } }
+      @keyframes svLoad { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+      @keyframes svAurora { from { transform: translate3d(-5%, -3%, 0) rotate(-4deg); } to { transform: translate3d(5%, 4%, 0) rotate(6deg); } }
+      @keyframes svKen { from { scale: 1; translate: 0 0; } to { scale: 1.08; translate: -2% -1.5%; } }
+      @keyframes svSheen { 0%, 72% { left: -80%; } 100% { left: 135%; } }
+      @keyframes svSweep { from { transform: translateX(-130%); } to { transform: translateX(130%); } }
+      @keyframes svRing {
+        0% { box-shadow: 0 0 0 1px var(--line-gold), 0 0 0 0 rgba(230, 200, 119, 0.55), 0 10px 20px -12px rgba(0, 0, 0, 0.55); }
+        100% { box-shadow: 0 0 0 1px var(--line-gold), 0 0 0 16px rgba(230, 200, 119, 0), 0 10px 20px -12px rgba(0, 0, 0, 0.55); }
+      }
+      @keyframes svGleam { 0%, 70% { background-position: 0 100%; } 85% { background-position: 0 0; } 100% { background-position: 0 100%; } }
+      @keyframes svMarquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 5px)); } }
+
+      /* ---------- 29. Al nivel de las webs premiadas ---------- */
+      /* Entrada de marca: un telón tinta con la estrella que se abre al cargar. Solo la primera
+         vez por visita y solo con movimiento permitido. Es solo hoja de estilos, así que aunque
+         falle el código el telón se retira solo. */
+      .sv-intro { display: none; }
+      @media (prefers-reduced-motion: no-preference) {
+        html.sv-intro-on .sv-intro {
+            display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; pointer-events: none;
+            background: radial-gradient(120% 80% at 50% 45%, #1d2f3a 0%, #15222b 55%, #0d171d 100%);
+            animation: svIntroLift 0.7s cubic-bezier(0.76, 0, 0.24, 1) 0.55s both;
+          }
+        html.sv-intro-on .sv-intro::after {
+            content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a24b, #e6c877, #c9a24b, transparent);
+          }
+        html.sv-intro-on .sv-intro svg { width: 88px; height: 88px; animation: svIntroStar 0.9s cubic-bezier(0.22, 0.61, 0.21, 1) both; filter: drop-shadow(0 0 22px rgba(230, 200, 119, 0.55)); }
+        @keyframes svIntroLift { to { transform: translateY(-101%); visibility: hidden; } }
+        @keyframes svIntroStar { from { transform: scale(0.35) rotate(-135deg); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1) rotate(0deg); } }
+      }
+
+      /* Títulos de sección palabra a palabra, como el titular. Las palabras siguen siendo
+         texto normal y el código solo las parte si el navegador puede animarlas. */
+      section.block h2.sv-split { animation: none; }
+      h2 .sw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.08em 0.12em 0; margin: 0 -0.08em -0.12em 0; }
+      h2 .swi { display: inline-block; transform: translateY(108%); transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.21, 1); transition-delay: calc(var(--wi, 0) * 55ms); }
+      h2.sv-said .swi { transform: none; }
+
+      /* Imágenes que se descubren con una cortina, de abajo arriba, al entrar. Solo mientras
+         la tarjeta no ha aparecido; después no queda ningún recorte puesto. */
+      @media (prefers-reduced-motion: no-preference) {
+        .rv .card.reveal:not(.in) .card-media, .rv .featured.reveal:not(.in) .covers-grid, .rv .hero-art.sv-wipe:not(.sv-said) img {
+            clip-path: inset(100% 0 0 0);
+          }
+        .rv .card.reveal.in:not(.done) .card-media, .rv .featured.reveal.in:not(.done) .covers-grid {
+            clip-path: inset(0 0 0 0); transition: clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+          }
+        .rv .hero-art.sv-wipe img { transition: clip-path 1.1s cubic-bezier(0.76, 0, 0.24, 1); }
+      }
+
+      /* Cambio de tema con un círculo que se abre desde el botón (navegadores con
+         transiciones de vista: Safari 18, Chrome, Edge). Los demás cambian como siempre. */
+      html.vt-theme body, html.vt-theme header.site { transition: none !important; }
+      html.vt-theme::view-transition-old(root), html.vt-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+      html.vt-theme::view-transition-new(root) { animation: svVtCircle 0.75s cubic-bezier(0.76, 0, 0.24, 1); }
+      @keyframes svVtCircle {
+        from { clip-path: circle(0 at var(--vt-x, 90%) var(--vt-y, 30px)); }
+        to { clip-path: circle(150vmax at var(--vt-x, 90%) var(--vt-y, 30px)); }
+      }
+
+      /* Cursor de anillo dorado y botones con imán. Solo con ratón; la flecha normal se queda. */
+      .sv-cursor { display: none; }
+      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        .sv-cursor {
+            display: block; position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none;
+            width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+            border: 1.5px solid rgba(230, 200, 119, 0.75); opacity: 0;
+            transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease, margin 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+          }
+        body.light .sv-cursor { border-color: rgba(154, 112, 34, 0.7); }
+        .sv-cursor.is-on { opacity: 1; }
+        .sv-cursor.is-big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background-color: rgba(230, 200, 119, 0.1); border-color: rgba(230, 200, 119, 0.45); }
+        .sv-cursor.is-down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+        .sv-mag { transition: translate 0.35s cubic-bezier(0.22, 0.61, 0.21, 1); }
+      }
+
+      /* Los botones EN y ES tienen un ancho fijo: así no cambian de tamaño cuando llega
+         la fuente y la cabecera no da saltos al cargar. */
+      .lang-switch button { width: 39px; padding-left: 0; padding-right: 0; text-align: center; }
+      @media (max-width: 620px) {
+        .lang-switch button { width: 33px; }
+      }
+
+      /* ---------- 30. Detalles finos ---------- */
+      /* Al tocar en el teléfono, botones y tarjetas se hunden un poco: se nota que respondieron. */
+      .btn { transition: background 0.15s ease, border-color 0.15s ease, transform 0.18s ease, box-shadow 0.18s ease, scale 0.12s ease; }
+      @media (hover: none) {
+        .btn:active { scale: 0.96; }
+        .card:active, .covers-grid img:active { scale: 0.985; }
+      }
+      /* El horizonte del arranque: los cactus se dibujan de abajo arriba y el sol sube al cargar. */
+      .hero-horizon g[stroke] path { stroke-dasharray: 1; }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-horizon g[stroke] path { animation: svDraw 1.3s cubic-bezier(0.22, 0.61, 0.21, 1) 0.7s both; }
+        .hero-horizon g[stroke] + g[stroke] path { animation-delay: 0.95s; }
+        .hero-horizon .az-sun { animation: svSunUp 1.8s cubic-bezier(0.22, 0.61, 0.21, 1) 0.4s both; }
+        .fx-in .az-sun { animation: svSunUp 1.8s cubic-bezier(0.22, 0.61, 0.21, 1) 0.4s both, azglow 8s ease-in-out 2.2s infinite; }
+      }
+      @keyframes svDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes svSunUp { from { translate: 0 46px; } to { translate: 0 0; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        h2 .swi { transform: none; transition: none; }
+        .sv-intro, .sv-cursor { display: none !important; }
+      }
     </style>
+    <script>
+      try {
+        if (!window.sessionStorage.getItem("sv-intro") && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+          document.documentElement.classList.add("sv-intro-on");
+          window.sessionStorage.setItem("sv-intro", "1");
+        }
+      } catch (e) {}
+      /* Si la estrella en 3D va a poder dibujarse, su hueco queda reservado desde el principio
+         y el titular no se mueve cuando aparece. */
+      try {
+        var svCn = navigator.connection;
+        if (window.WebGLRenderingContext && !(svCn && svCn.saveData) && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+          document.documentElement.classList.add("sv-gl");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <script>
@@ -2250,6 +2717,13 @@
         document.body.classList.add("light");
       }
     </script>
+    <div class="sv-intro" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <path d="M50 2 L59 41 L98 50 L59 59 L50 98 L41 59 L2 50 L41 41 Z" fill="#c9a24b"/>
+        <path d="M50 22 L55.8 44.2 L78 50 L55.8 55.8 L50 78 L44.2 55.8 L22 50 L44.2 44.2 Z" transform="rotate(45 50 50)" fill="#e6c877"/>
+        <circle cx="50" cy="50" r="4.5" fill="#15222b"/>
+      </svg>
+    </div>
     <div class="sv-progress" aria-hidden="true"></div>
     <header class="site">
       <div class="wrap header-in">
@@ -2311,10 +2785,10 @@
               <rect x="0" y="106" width="1440" height="4"/>
             </g>
             <g stroke="#0a151c" stroke-width="11" stroke-linecap="round" fill="none">
-              <path d="M219,108 V42"/><path d="M219,68 H201 V52"/><path d="M219,60 H237 V46"/>
+              <path d="M219,108 V42" pathLength="1"/><path d="M219,68 H201 V52" pathLength="1"/><path d="M219,60 H237 V46" pathLength="1"/>
             </g>
             <g stroke="#0a151c" stroke-width="8" stroke-linecap="round" fill="none">
-              <path d="M1186,108 V64"/><path d="M1186,86 H1172 V74"/><path d="M1186,80 H1200 V68"/>
+              <path d="M1186,108 V64" pathLength="1"/><path d="M1186,86 H1172 V74" pathLength="1"/><path d="M1186,80 H1200 V68" pathLength="1"/>
             </g>
           </svg>
         </div>
@@ -2348,28 +2822,28 @@
           <div class="trust-item reveal">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z" fill="#c9a24b"/></svg>
             <div>
-              <h3><span data-l="en">We check every line</span><span data-l="es">Revisamos cada línea</span></h3>
+              <h3 role="heading" aria-level="2"><span data-l="en">We check every line</span><span data-l="es">Revisamos cada línea</span></h3>
               <p><span data-l="en">We check every guide against the official sources cited inside it.</span><span data-l="es">Revisamos cada guía contra las fuentes oficiales citadas dentro de ella.</span></p>
             </div>
           </div>
           <div class="trust-item reveal">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12 a9 9 0 1 1 18 0 a9 9 0 1 1 -18 0" stroke="#c9a24b" stroke-width="2"/><path d="M8 15.5 L16 8.5" stroke="#c9a24b" stroke-width="2" stroke-linecap="round"/></svg>
             <div>
-              <h3><span data-l="en">Works with no connection</span><span data-l="es">Funciona sin conexión</span></h3>
+              <h3 role="heading" aria-level="2"><span data-l="en">Works with no connection</span><span data-l="es">Funciona sin conexión</span></h3>
               <p><span data-l="en">You download it once. After that you never need a connection again.</span><span data-l="es">Lo descargas una vez. Después no necesitas conexión nunca más.</span></p>
             </div>
           </div>
           <div class="trust-item reveal">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#c9a24b" stroke-width="2"/><path d="M4 21 c1.2 -3.6 4.2 -5.4 8 -5.4 s6.8 1.8 8 5.4" stroke="#c9a24b" stroke-width="2" stroke-linecap="round"/><path d="M5 4 L19 20" stroke="#c9a24b" stroke-width="2" stroke-linecap="round"/></svg>
             <div>
-              <h3><span data-l="en">No accounts and no subscriptions</span><span data-l="es">Sin cuentas y sin suscripciones</span></h3>
+              <h3 role="heading" aria-level="2"><span data-l="en">No accounts and no subscriptions</span><span data-l="es">Sin cuentas y sin suscripciones</span></h3>
               <p><span data-l="en">You buy once. There's nothing to sign up for and nothing renews.</span><span data-l="es">Compras una vez. No hay nada a lo que registrarse y nada se renueva.</span></p>
             </div>
           </div>
           <div class="trust-item reveal">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3 h8 l4 4 v14 a1 1 0 0 1 -1 1 H6 a1 1 0 0 1 -1 -1 V4 a1 1 0 0 1 1 -1 Z" stroke="#c9a24b" stroke-width="2" stroke-linejoin="round"/><path d="M14 3 v4 h4" stroke="#c9a24b" stroke-width="2" stroke-linejoin="round"/></svg>
             <div>
-              <h3><span data-l="en">Your files are yours</span><span data-l="es">Tus archivos son tuyos</span></h3>
+              <h3 role="heading" aria-level="2"><span data-l="en">Your files are yours</span><span data-l="es">Tus archivos son tuyos</span></h3>
               <p><span data-l="en">There's no DRM and nothing locks you in. Keep the files, copy them, print them.</span><span data-l="es">No hay DRM y nada te ata. Guarda los archivos, cópialos, imprímelos.</span></p>
             </div>
           </div>
@@ -2630,7 +3104,7 @@
           <h2><span data-l="en">The three we would hand you first</span><span data-l="es">Los tres que te entregaríamos primero</span></h2>
           <div class="grid">
             <article class="card reveal">
-              <div class="card-media"><img class="cm-cover" src="img/portada-esencial.webp" srcset="img/portada-esencial.webp 720w, img/portada-esencial-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of the Essential Pack, the starter pack of emergency basics" data-alt-en="Cover of the Essential Pack, the starter pack of emergency basics" data-alt-es="Portada del Paquete Esencial, el pack de inicio con lo básico de emergencia" /></div>
+              <div class="card-media"><img class="cm-cover" src="img/portada-esencial.webp" srcset="img/portada-esencial.webp 720w, img/portada-esencial-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of the Essential Pack, the starter pack of emergency basics" data-alt-en="Cover of the Essential Pack, the starter pack of emergency basics" data-alt-es="Portada del Paquete Esencial, el pack de inicio con lo básico de emergencia" /><img class="cm-inside" src="img/interior-esencial.webp" srcset="img/interior-esencial.webp 720w, img/interior-esencial-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="450" loading="lazy" decoding="async" alt="A real page from the Essential Pack readable edition" aria-hidden="true" /><span class="cm-tag"><span data-l="en">Inside</span><span class="lg-sep"> · </span><span data-l="es">Por dentro</span></span></div>
               <div class="card-top"><span class="card-kind"><span data-l="en">Starter pack</span><span data-l="es">Pack de inicio</span></span><span class="langs"><span>EN</span><span>ES</span><span>PT</span></span></div>
               <h3 data-l="en">Essential Pack</h3>
               <p class="es-name" data-l="es">Paquete Esencial</p>
@@ -2643,7 +3117,7 @@
                           <p class="card-install"><a href="producto/paquete-esencial.html"><span data-l="en">See the Essential Pack page</span><span data-l="es">Ver la página del Paquete Esencial</span></a></p>
             </article>
             <article class="card reveal">
-              <div class="card-media"><img class="cm-cover" src="img/portada-emergencias.webp" srcset="img/portada-emergencias.webp 720w, img/portada-emergencias-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of Home Emergencies, the star pack on fire, gas, water and home safety" data-alt-en="Cover of Home Emergencies, the star pack on fire, gas, water and home safety" data-alt-es="Portada de Emergencias en casa, el pack estrella de fuego, gas, agua y seguridad en el hogar" /><span class="cm-tag"><span data-l="en">Star pack</span><span data-l="es">Pack estrella</span></span></div>
+              <div class="card-media"><img class="cm-cover" src="img/portada-emergencias.webp" srcset="img/portada-emergencias.webp 720w, img/portada-emergencias-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of Home Emergencies, the star pack on fire, gas, water and home safety" data-alt-en="Cover of Home Emergencies, the star pack on fire, gas, water and home safety" data-alt-es="Portada de Emergencias en casa, el pack estrella de fuego, gas, agua y seguridad en el hogar" /><span class="cm-tag"><span data-l="en">Star pack</span><span data-l="es">Pack estrella</span></span><img class="cm-inside" src="img/interior-emergencias.webp" srcset="img/interior-emergencias.webp 720w, img/interior-emergencias-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="450" loading="lazy" decoding="async" alt="A real page from the Home Emergencies readable edition" aria-hidden="true" /><span class="cm-tag cm-tag-r"><span data-l="en">Inside</span><span class="lg-sep"> · </span><span data-l="es">Por dentro</span></span></div>
               <div class="card-top"><span class="card-kind"><span data-l="en">Guide pack</span><span data-l="es">Pack de guías</span></span><span class="langs"><span>EN</span><span>ES</span><span>PT</span></span></div>
               <h3 data-l="en">Home Emergencies</h3>
               <p class="es-name" data-l="es">Emergencias en casa</p>
@@ -2656,7 +3130,7 @@
               <p class="card-install"><a href="producto/emergencias-en-casa.html"><span data-l="en">Read two full guides as a sample</span><span data-l="es">Lee dos guías enteras de muestra</span></a></p>
             </article>
             <article class="card reveal">
-              <div class="card-media"><img class="cm-cover" src="img/portada-coleccion.webp" srcset="img/portada-coleccion.webp 720w, img/portada-coleccion-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of The Complete Collection: 20 packs and 957 guides, 371 in English, 371 in Spanish and 215 in Portuguese" data-alt-en="Cover of The Complete Collection: 20 packs and 957 guides, 371 in English, 371 in Spanish and 215 in Portuguese" data-alt-es="Portada de La Colección completa: 20 packs y 957 guías, 371 en inglés, 371 en español y 215 en portugués" /></div>
+              <div class="card-media"><img class="cm-cover" src="img/portada-coleccion.webp" srcset="img/portada-coleccion.webp 720w, img/portada-coleccion-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Cover of The Complete Collection: 20 packs and 957 guides, 371 in English, 371 in Spanish and 215 in Portuguese" data-alt-en="Cover of The Complete Collection: 20 packs and 957 guides, 371 in English, 371 in Spanish and 215 in Portuguese" data-alt-es="Portada de La Colección completa: 20 packs y 957 guías, 371 en inglés, 371 en español y 215 en portugués" /><img class="cm-inside" src="img/interior-desastres.webp" srcset="img/interior-desastres.webp 720w, img/interior-desastres-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="450" loading="lazy" decoding="async" alt="A real page from the Natural Disasters readable edition" aria-hidden="true" /><span class="cm-tag"><span data-l="en">Inside</span><span class="lg-sep"> · </span><span data-l="es">Por dentro</span></span></div>
               <div class="card-top"><span class="card-kind"><span data-l="en">Everything</span><span data-l="es">Todo</span></span><span class="langs"><span>EN</span><span>ES</span><span>PT</span></span></div>
               <h3 data-l="en">The Complete Collection</h3>
               <p class="es-name" data-l="es">La Colección completa</p>
@@ -3474,13 +3948,13 @@
         </div>
         <div class="foot-grid">
           <div>
-            <h4>SALVORA PACKS</h4>
+            <h4 role="heading" aria-level="3">SALVORA PACKS</h4>
             <p><span data-l="en">Emergency knowledge we check line by line, made to work without a connection. You download once and the files stay yours.</span><span data-l="es">Conocimiento de emergencia que revisamos línea por línea, hecho para funcionar sin conexión. Descargas una vez y los archivos quedan tuyos.</span></p>
             <p><span data-l="en">salvorapacks.com · Gumroad handles checkout and delivery · Prices in USD</span><span data-l="es">salvorapacks.com · Gumroad se encarga del pago y la entrega · Precios en USD</span></p>
             <p><span data-l="en">Made in Tucson, Arizona.</span> <span data-l="es">Hecho en Tucson, Arizona.</span></p>
           </div>
           <div>
-            <h4><span data-l="en">Store</span><span data-l="es">Tienda</span></h4>
+            <h4 role="heading" aria-level="3"><span data-l="en">Store</span><span data-l="es">Tienda</span></h4>
             <ul>
               <li><a href="#collection"><span data-l="en">The Complete Collection</span><span data-l="es">La Colección completa</span></a></li>
               <li><a href="#packs"><span data-l="en">Packs, books and audiobooks</span><span data-l="es">Packs, libros y audiolibros</span></a></li>
@@ -3491,7 +3965,7 @@
             </ul>
           </div>
           <div>
-            <h4><span data-l="en">Support</span><span class="lg-sep"> · </span><span data-l="es">Soporte</span></h4>
+            <h4 role="heading" aria-level="3"><span data-l="en">Support</span><span class="lg-sep"> · </span><span data-l="es">Soporte</span></h4>
             <p class="foot-mail"><a href="mailto:soporte@salvorapacks.com">soporte@salvorapacks.com</a></p>
             <p data-l="en">If you have a question about a pack, if a file won’t open, or if you bought something twice by accident, write to us and we’ll make it right under the policy below.</p>
             <p data-l="es">Si tienes una pregunta sobre un pack, si un archivo no se abre o si compraste algo dos veces por accidente, escríbenos y lo arreglamos según la política de abajo. ¿Ayuda en español? Escríbenos al mismo correo.</p>
@@ -3500,18 +3974,18 @@
 
         <div class="foot-legal">
           <div>
-            <h4><span data-l="en">Refund policy</span><span data-l="es">Política de reembolsos</span></h4>
+            <h4 role="heading" aria-level="3"><span data-l="en">Refund policy</span><span data-l="es">Política de reembolsos</span></h4>
             <p data-l="en">All sales are final. If a file is defective or does not work, we will repair it or replace it with a working copy at no cost. An accidental duplicate purchase is refunded. Nothing in this policy limits any legal right you have as a buyer.</p>
             <p class="es" data-l="es">Las ventas son finales. Si un archivo es defectuoso o no funciona, lo reparamos o lo cambiamos por una copia que funcione sin coste. Una compra duplicada por accidente se reembolsa. Ningún derecho legal del comprador se limita.</p>
           </div>
           <div>
-            <h4><span data-l="en">Licensing</span><span data-l="es">Licencias</span></h4>
+            <h4 role="heading" aria-level="3"><span data-l="en">Licensing</span><span data-l="es">Licencias</span></h4>
             <p data-l="en">The Essential Pack is published under <strong>CC BY 4.0</strong>. You can use it and share it freely, with attribution to SALVORA PACKS. Every other product carries a <strong>personal use license</strong>. Use them on your own devices, print the binders for your household, and keep them for good.</p>
             <p class="es" data-l="es">El Paquete Esencial se publica bajo <strong>CC BY 4.0</strong>. Puedes usarlo y compartirlo libremente, con atribución a SALVORA PACKS. Todo lo demás lleva una <strong>licencia de uso personal</strong>. Úsalos en tus propios dispositivos, imprime las carpetas para tu casa y quédate con ellos para siempre.</p>
           </div>
         </div>
 
-        <div class="foot-legal-links"><h4><span data-l="en">Legal</span><span data-l="es">Legal</span></h4><ul><li><a href="/terminos.html"><span data-l="en">Terms of sale and use</span><span data-l="es">Términos de venta y de uso</span></a></li><li><a href="/privacidad.html"><span data-l="en">Privacy policy</span><span data-l="es">Política de privacidad</span></a></li><li><a href="/reembolsos.html"><span data-l="en">Refund policy</span><span data-l="es">Política de reembolsos</span></a></li><li><a href="/licencias.html"><span data-l="en">Licenses</span><span data-l="es">Licencias</span></a></li><li><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></li><li><a href="/quien-esta-detras.html"><span data-l="en">Who is behind SALVORA PACKS</span><span data-l="es">Quién está detrás de SALVORA PACKS</span></a></li></ul></div>
+        <div class="foot-legal-links"><h4 role="heading" aria-level="3"><span data-l="en">Legal</span><span data-l="es">Legal</span></h4><ul><li><a href="/terminos.html"><span data-l="en">Terms of sale and use</span><span data-l="es">Términos de venta y de uso</span></a></li><li><a href="/privacidad.html"><span data-l="en">Privacy policy</span><span data-l="es">Política de privacidad</span></a></li><li><a href="/reembolsos.html"><span data-l="en">Refund policy</span><span data-l="es">Política de reembolsos</span></a></li><li><a href="/licencias.html"><span data-l="en">Licenses</span><span data-l="es">Licencias</span></a></li><li><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></li><li><a href="/quien-esta-detras.html"><span data-l="en">Who is behind SALVORA PACKS</span><span data-l="es">Quién está detrás de SALVORA PACKS</span></a></li></ul></div>
         <div class="foot-bottom">
           <p>© <span id="year">2026</span> <span data-l="en">SALVORA PACKS. All rights reserved.</span><span data-l="es">SALVORA PACKS. Todos los derechos reservados.</span></p>
           <p><span data-l="en">Checked line by line against official sources · Works offline · No accounts · No DRM</span><span data-l="es">Revisado línea por línea contra las fuentes oficiales · Funciona sin conexión · Sin cuentas · Sin DRM</span></p>
@@ -3592,8 +4066,10 @@
         };
         if (themeBtn) {
           themeBtn.addEventListener("click", function () {
-            document.body.classList.toggle("light");
-            syncTheme();
+            (window.svSwap || function (f) { f(); })(function () {
+              document.body.classList.toggle("light");
+              syncTheme();
+            }, themeBtn, "theme");
           });
           syncTheme();
         }
@@ -3998,6 +4474,7 @@
         /* On touch screens there is no hover: tapping a cover shows
            the real page inside, tapping again brings the cover back. */
         document.querySelectorAll(".card-media").forEach(function (m) {
+          if (!m.querySelector(".cm-inside")) return;
           m.addEventListener("click", function () {
             var card = m.closest(".card");
             if (card) card.classList.toggle("show-inside");
@@ -4072,14 +4549,23 @@
               if (!en.isIntersecting) return;
               var card = en.target;
               peekIO.unobserve(card);
-              card.classList.add("show-inside");
-              card._peekTimer = setTimeout(function () { card.classList.remove("show-inside"); }, 1600);
+              /* The inside page shows only once it has really arrived: until then the
+                 cover stays, so a slow phone never sees an empty frame. */
+              var page = card.querySelector(".cm-inside");
+              var show = function () {
+                if (card._peekCancel) return;
+                card.classList.add("show-inside");
+                card._peekTimer = setTimeout(function () { card.classList.remove("show-inside"); }, 1600);
+              };
+              if (page.complete && page.naturalWidth) show();
+              else { page.loading = "eager"; page.addEventListener("load", show, { once: true }); }
             });
           }, { threshold: 0.35 });
           document.querySelectorAll(".card .card-media").forEach(function (m) {
             var card = m.closest(".card");
-            if (!card) return;
+            if (!card || !m.querySelector(".cm-inside")) return;
             card.addEventListener("pointerdown", function () {
+              card._peekCancel = true;
               peekIO.unobserve(card);
               if (card._peekTimer) { clearTimeout(card._peekTimer); card._peekTimer = null; }
             }, { passive: true });
@@ -4117,8 +4603,12 @@
           applyMediaLang(lang);
         }
         applyMediaLang(currentPageLang());
-        if (pageLangEn) pageLangEn.addEventListener("click", function () { setPageLang("en"); });
-        if (pageLangEs) pageLangEs.addEventListener("click", function () { setPageLang("es"); });
+        var swapLang = function (lang, btn) {
+          if (currentPageLang() === lang) return;
+          (window.svSwap || function (f) { f(); })(function () { setPageLang(lang); }, btn, "lang");
+        };
+        if (pageLangEn) pageLangEn.addEventListener("click", function () { swapLang("en", pageLangEn); });
+        if (pageLangEs) pageLangEs.addEventListener("click", function () { swapLang("es", pageLangEs); });
         setPageLang(currentPageLang());
 
         /* Year */
@@ -4441,7 +4931,8 @@
         try {
           gl = cv.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true, depth: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
         } catch (err) { gl = null; }
-        if (!gl) return;
+        var noGl = function () { document.documentElement.classList.remove("sv-gl"); };
+        if (!gl) { noGl(); return; }
 
         var VS = [
           "attribute vec3 aP; attribute vec3 aN;",
@@ -4477,10 +4968,10 @@
           return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null;
         };
         var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-        if (!vs || !fs) return;
+        if (!vs || !fs) { noGl(); return; }
         var pr = gl.createProgram();
         gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { noGl(); return; }
 
         /* Geometría: estrella de ocho puntas facetada por delante y por detrás,
            con un aro fino como el de una brújula. */
@@ -4573,7 +5064,7 @@
           gl.drawArrays(gl.TRIANGLES, 0, count);
           if (first) {
             first = false;
-            if (gl.getError() !== gl.NO_ERROR) { cv.remove(); return; }
+            if (gl.getError() !== gl.NO_ERROR) { cv.remove(); noGl(); return; }
             host.classList.add("gl-on");
           }
           raf = requestAnimationFrame(draw);
@@ -4585,7 +5076,7 @@
           new IntersectionObserver(function (es) { seen = es[0].isIntersecting; go(); }, { threshold: 0 }).observe(hero);
         }
         document.addEventListener("visibilitychange", go);
-        cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (raf) cancelAnimationFrame(raf); raf = 0; seen = false; host.classList.remove("gl-on"); });
+        cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (raf) cancelAnimationFrame(raf); raf = 0; seen = false; host.classList.remove("gl-on"); noGl(); });
         if (fine) {
           hero.addEventListener("pointermove", function (e) {
             tx = (e.clientX / window.innerWidth - 0.5) * 2; ty = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -4593,6 +5084,264 @@
           hero.addEventListener("pointerleave", function () { tx = 0; ty = 0; });
         }
         go();
+      })();
+    </script>
+    <script id="sv-vida-js">
+      /* Portadas siempre a la vista y el mosaico en movimiento. */
+      (function () {
+        var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+        var reduced = mq("(prefers-reduced-motion: reduce)");
+        var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+
+        /* El marco de cada tarjeta deja de brillar en cuanto su portada está dibujada. */
+        each(".card-media", function (m) {
+          var img = m.querySelector(".cm-cover");
+          var ready = function () { m.classList.add("is-ready"); };
+          if (!img || (img.complete && img.naturalWidth)) { ready(); return; }
+          img.addEventListener("load", ready, { once: true });
+          img.addEventListener("error", ready, { once: true });
+        });
+
+        /* Motas de luz en el arranque, solo con movimiento. */
+        var hero = document.querySelector(".hero");
+        if (hero && !reduced) {
+          var box = document.createElement("div");
+          box.className = "sv-motes"; box.setAttribute("aria-hidden", "true");
+          for (var k = 0; k < 16; k++) {
+            var m = document.createElement("i");
+            var r = function (a, b) { return a + Math.random() * (b - a); };
+            m.style.left = r(2, 98).toFixed(1) + "%";
+            m.style.setProperty("--s", r(4, 9).toFixed(1) + "px");
+            m.style.setProperty("--t", r(11, 22).toFixed(1) + "s");
+            m.style.setProperty("--d", (-r(0, 20)).toFixed(1) + "s");
+            m.style.setProperty("--x", r(-50, 50).toFixed(0) + "px");
+            box.appendChild(m);
+          }
+          hero.insertBefore(box, hero.firstChild);
+        }
+
+        if (!("IntersectionObserver" in window)) return;
+
+        /* Las imágenes diferidas empiezan a bajar con pantalla y media de margen, no al
+           asomar por el borde. En iPhone la carga diferida esperaba demasiado. */
+        var early = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            early.unobserve(en.target);
+            en.target.loading = "eager";
+          });
+        }, { rootMargin: "1400px 0px" });
+        each('img[loading="lazy"]', function (img) { early.observe(img); });
+
+        /* Mosaico de La Colección en teléfono: dos cintas que pasan despacio. Se arma solo
+           cuando el mosaico se acerca, y se para cuando no se ve. */
+        var grid = document.querySelector(".covers-grid");
+        if (!grid || reduced || !mq("(max-width: 620px)")) return;
+        var build = function () {
+          var imgs = Array.prototype.slice.call(grid.querySelectorAll("img"));
+          if (imgs.length < 4) return;
+          var half = Math.ceil(imgs.length / 2);
+          var row = function (list, cls) {
+            var r = document.createElement("div"); r.className = "cv-row " + cls;
+            var t = document.createElement("div"); t.className = "cv-track";
+            list.forEach(function (img) { img.loading = "eager"; t.appendChild(img); });
+            list.forEach(function (img) {
+              var c = img.cloneNode(true);
+              c.alt = ""; c.setAttribute("aria-hidden", "true");
+              c.removeAttribute("data-alt-en"); c.removeAttribute("data-alt-es");
+              t.appendChild(c);
+            });
+            r.appendChild(t); return r;
+          };
+          grid.appendChild(row(imgs.slice(0, half), "cv-a"));
+          grid.appendChild(row(imgs.slice(half), "cv-b"));
+          grid.classList.add("is-marquee");
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { grid.classList.toggle("is-paused", !en.isIntersecting); });
+          }).observe(grid);
+        };
+        var near = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (en) { return en.isIntersecting; })) return;
+          near.disconnect(); build();
+        }, { rootMargin: "1600px 0px" });
+        near.observe(grid);
+      })();
+    </script>
+    <script id="sv-nivel-js">
+      /* Al nivel de las webs premiadas: telón de entrada, títulos palabra a palabra, cifras que
+         cuentan, cortina en las imágenes, tema con círculo y cursor con imán. Todo se apaga con
+         movimiento reducido y nada de esto cambia textos, precios ni enlaces. */
+      (function () {
+        var root = document.documentElement;
+        var mm = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+        var reduced = mm("(prefers-reduced-motion: reduce)");
+
+        /* Telón: se retira solo por hoja de estilos; aquí solo se quita del todo al acabar. */
+        var intro = document.querySelector(".sv-intro");
+        if (intro) {
+          setTimeout(function () {
+            root.classList.remove("sv-intro-on");
+            if (intro.parentNode) intro.parentNode.removeChild(intro);
+          }, root.classList.contains("sv-intro-on") ? 1500 : 0);
+        }
+
+        /* Cambio de tema y de idioma con transición de vista donde exista. */
+        window.svSwap = function (fn, btn, kind) {
+          if (reduced || !document.startViewTransition) { fn(); return; }
+          if (kind === "theme" && btn) {
+            var r = btn.getBoundingClientRect();
+            root.style.setProperty("--vt-x", Math.round(r.left + r.width / 2) + "px");
+            root.style.setProperty("--vt-y", Math.round(r.top + r.height / 2) + "px");
+            root.classList.add("vt-theme");
+          }
+          try {
+            var t = document.startViewTransition(fn);
+            setTimeout(function () { root.classList.remove("vt-theme"); }, 1400);
+            t.finished.then(function () { root.classList.remove("vt-theme"); }, function () { root.classList.remove("vt-theme"); });
+          } catch (e) { root.classList.remove("vt-theme"); fn(); }
+        };
+
+        if (reduced || !("IntersectionObserver" in window)) return;
+
+        /* Títulos de sección palabra a palabra. */
+        var heads = Array.prototype.slice.call(document.querySelectorAll("section.block h2")).filter(function (h) {
+          return !h.id && !h.querySelector("a, button, input, svg, img");
+        });
+        heads.forEach(function (h) {
+          var n = 0;
+          var walk = function (node) {
+            Array.prototype.slice.call(node.childNodes).forEach(function (ch) {
+              if (ch.nodeType === 3) {
+                if (!ch.nodeValue.trim()) return;
+                var frag = document.createDocumentFragment();
+                ch.nodeValue.split(/(\s+)/).forEach(function (p) {
+                  if (!p) return;
+                  if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+                  var w = document.createElement("span"); w.className = "sw";
+                  var wi = document.createElement("span"); wi.className = "swi";
+                  wi.style.setProperty("--wi", n++); wi.textContent = p;
+                  w.appendChild(wi); frag.appendChild(w);
+                });
+                ch.parentNode.replaceChild(frag, ch);
+              } else if (ch.nodeType === 1) {
+                if (ch.getAttribute("data-l")) n = 0;
+                walk(ch);
+              }
+            });
+          };
+          walk(h);
+          h.classList.add("sv-split");
+        });
+        var vh = window.innerHeight || 800;
+        var hio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("sv-said"); hio.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -12% 0px" });
+        heads.forEach(function (h) {
+          if (h.getBoundingClientRect().top < vh * 0.88) {
+            requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add("sv-said"); }); });
+          } else hio.observe(h);
+        });
+
+        /* Cifras que cuentan hasta su valor real, que es el que queda escrito al terminar. */
+        var counts = document.querySelectorAll(".figure .count");
+        var cio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            cio.unobserve(e.target);
+            var el = e.target, end = parseInt(el.getAttribute("data-count") || el.textContent, 10);
+            if (!(end > 0)) return;
+            var t0 = performance.now(), dur = end > 100 ? 1600 : 1100;
+            var step = function (now) {
+              var k = Math.min(1, (now - t0) / dur), v = 1 - Math.pow(2, -10 * k);
+              if (k < 1) { el.textContent = Math.round(end * v); requestAnimationFrame(step); }
+              else el.textContent = el.getAttribute("data-count") || String(end);
+            };
+            el.textContent = "0";
+            requestAnimationFrame(step);
+          });
+        }, { threshold: 0.6 });
+        Array.prototype.forEach.call(counts, function (el) { cio.observe(el); });
+
+        /* Cortina sobre las ilustraciones grandes. */
+        var arts = document.querySelectorAll(".hero-art");
+        var aio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("sv-said"); aio.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -10% 0px" });
+        Array.prototype.forEach.call(arts, function (a) {
+          if (a.getBoundingClientRect().top < vh) return;
+          a.classList.add("sv-wipe");
+          aio.observe(a);
+        });
+        Array.prototype.forEach.call(arts, function (a) {
+          a.addEventListener("transitionend", function () { a.classList.remove("sv-wipe"); }, true);
+        });
+
+        /* Cursor de anillo y botones con imán: solo con ratón. */
+        if (!mm("(hover: hover) and (pointer: fine)")) return;
+        var cur = document.createElement("div");
+        cur.className = "sv-cursor"; cur.setAttribute("aria-hidden", "true");
+        document.body.appendChild(cur);
+        var x = -100, y = -100, cx = x, cy = y, running = false;
+        var tick = function () {
+          cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;
+          cur.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+          if (Math.abs(x - cx) > 0.3 || Math.abs(y - cy) > 0.3) requestAnimationFrame(tick); else running = false;
+        };
+        var hot = "a, button, summary, label, .card, [role=button], input, select";
+        document.addEventListener("pointermove", function (e) {
+          if (e.pointerType !== "mouse") return;
+          x = e.clientX; y = e.clientY;
+          cur.classList.add("is-on");
+          cur.classList.toggle("is-big", !!(e.target.closest && e.target.closest(hot)));
+          if (!running) { running = true; requestAnimationFrame(tick); }
+        }, { passive: true });
+        document.addEventListener("pointerdown", function () { cur.classList.add("is-down"); });
+        document.addEventListener("pointerup", function () { cur.classList.remove("is-down"); });
+        document.documentElement.addEventListener("mouseleave", function () { cur.classList.remove("is-on"); });
+
+        Array.prototype.forEach.call(document.querySelectorAll(".btn"), function (b) {
+          b.classList.add("sv-mag");
+          b.addEventListener("pointermove", function (e) {
+            if (e.pointerType !== "mouse") return;
+            var r = b.getBoundingClientRect();
+            var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+            b.style.translate = (dx * 6).toFixed(1) + "px " + (dy * 4 - 2).toFixed(1) + "px";
+          });
+          b.addEventListener("pointerleave", function () { b.style.translate = ""; });
+        });
+      })();
+
+      /* La marquesina de portadas acelera un poco cuando haces scroll rápido y vuelve sola
+         a su paso normal, como en las webs con más vida. Sin movimiento reducido, nada. */
+      (function () {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var grid = document.querySelector(".covers-grid");
+        if (!grid || !grid.getAnimations) return;
+        var rate = 1, target = 1, lastY = window.scrollY, lastT = 0, running = false;
+        var anims = function () {
+          if (!grid.classList.contains("is-marquee")) return [];
+          return Array.prototype.concat.apply([], Array.prototype.map.call(grid.querySelectorAll(".cv-track"), function (t) { return t.getAnimations(); }));
+        };
+        var step = function () {
+          target += (1 - target) * 0.06;
+          rate += (target - rate) * 0.18;
+          anims().forEach(function (a) { a.playbackRate = rate; });
+          if (Math.abs(rate - 1) > 0.01 || Math.abs(target - 1) > 0.01) requestAnimationFrame(step);
+          else { anims().forEach(function (a) { a.playbackRate = 1; }); rate = target = 1; running = false; }
+        };
+        window.addEventListener("scroll", function () {
+          var now = performance.now(), y = window.scrollY;
+          if (lastT && now - lastT < 200) {
+            var v = Math.abs(y - lastY) / Math.max(16, now - lastT);
+            target = Math.min(4, Math.max(target, 1 + v * 1.6));
+            if (!running) { running = true; requestAnimationFrame(step); }
+          }
+          lastY = y; lastT = now;
+        }, { passive: true });
       })();
     </script>
   </body>
