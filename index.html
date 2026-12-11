@@ -2378,7 +2378,85 @@
       }
       @keyframes svGleam { 0%, 70% { background-position: 0 100%; } 85% { background-position: 0 0; } 100% { background-position: 0 100%; } }
       @keyframes svMarquee { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 5px)); } }
+
+      /* ---------- 29. Al nivel de las webs premiadas ---------- */
+      /* Entrada de marca: un telón tinta con la estrella que se abre al cargar. Solo la primera
+         vez por visita y solo con movimiento permitido. Es solo hoja de estilos, así que aunque
+         falle el código el telón se retira solo. */
+      .sv-intro { display: none; }
+      @media (prefers-reduced-motion: no-preference) {
+        html.sv-intro-on .sv-intro {
+            display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; pointer-events: none;
+            background: radial-gradient(120% 80% at 50% 45%, #1d2f3a 0%, #15222b 55%, #0d171d 100%);
+            animation: svIntroLift 0.7s cubic-bezier(0.76, 0, 0.24, 1) 0.55s both;
+          }
+        html.sv-intro-on .sv-intro::after {
+            content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a24b, #e6c877, #c9a24b, transparent);
+          }
+        html.sv-intro-on .sv-intro svg { width: 88px; height: 88px; animation: svIntroStar 0.9s cubic-bezier(0.22, 0.61, 0.21, 1) both; filter: drop-shadow(0 0 22px rgba(230, 200, 119, 0.55)); }
+        @keyframes svIntroLift { to { transform: translateY(-101%); visibility: hidden; } }
+        @keyframes svIntroStar { from { transform: scale(0.35) rotate(-135deg); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1) rotate(0deg); } }
+      }
+
+      /* Títulos de sección palabra a palabra, como el titular. Las palabras siguen siendo
+         texto normal y el código solo las parte si el navegador puede animarlas. */
+      section.block h2.sv-split { animation: none; }
+      h2 .sw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.08em 0.12em 0; margin: 0 -0.08em -0.12em 0; }
+      h2 .swi { display: inline-block; transform: translateY(108%); transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.21, 1); transition-delay: calc(var(--wi, 0) * 55ms); }
+      h2.sv-said .swi { transform: none; }
+
+      /* Imágenes que se descubren con una cortina, de abajo arriba, al entrar. Solo mientras
+         la tarjeta no ha aparecido; después no queda ningún recorte puesto. */
+      @media (prefers-reduced-motion: no-preference) {
+        .rv .card.reveal:not(.in) .card-media, .rv .featured.reveal:not(.in) .covers-grid, .rv .hero-art.sv-wipe:not(.sv-said) img {
+            clip-path: inset(100% 0 0 0);
+          }
+        .rv .card.reveal.in:not(.done) .card-media, .rv .featured.reveal.in:not(.done) .covers-grid {
+            clip-path: inset(0 0 0 0); transition: clip-path 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+          }
+        .rv .hero-art.sv-wipe img { transition: clip-path 1.1s cubic-bezier(0.76, 0, 0.24, 1); }
+      }
+
+      /* Cambio de tema con un círculo que se abre desde el botón (navegadores con
+         transiciones de vista: Safari 18, Chrome, Edge). Los demás cambian como siempre. */
+      html.vt-theme body, html.vt-theme header.site { transition: none !important; }
+      html.vt-theme::view-transition-old(root), html.vt-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+      html.vt-theme::view-transition-new(root) { animation: svVtCircle 0.75s cubic-bezier(0.76, 0, 0.24, 1); }
+      @keyframes svVtCircle {
+        from { clip-path: circle(0 at var(--vt-x, 90%) var(--vt-y, 30px)); }
+        to { clip-path: circle(150vmax at var(--vt-x, 90%) var(--vt-y, 30px)); }
+      }
+
+      /* Cursor de anillo dorado y botones con imán. Solo con ratón; la flecha normal se queda. */
+      .sv-cursor { display: none; }
+      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        .sv-cursor {
+            display: block; position: fixed; left: 0; top: 0; z-index: 150; pointer-events: none;
+            width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+            border: 1.5px solid rgba(230, 200, 119, 0.75); opacity: 0;
+            transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease, margin 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+          }
+        body.light .sv-cursor { border-color: rgba(154, 112, 34, 0.7); }
+        .sv-cursor.is-on { opacity: 1; }
+        .sv-cursor.is-big { width: 64px; height: 64px; margin: -32px 0 0 -32px; background-color: rgba(230, 200, 119, 0.1); border-color: rgba(230, 200, 119, 0.45); }
+        .sv-cursor.is-down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+        .sv-mag { transition: translate 0.35s cubic-bezier(0.22, 0.61, 0.21, 1); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        h2 .swi { transform: none; transition: none; }
+        .sv-intro, .sv-cursor { display: none !important; }
+      }
     </style>
+    <script>
+      try {
+        if (!window.sessionStorage.getItem("sv-intro") && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+          document.documentElement.classList.add("sv-intro-on");
+          window.sessionStorage.setItem("sv-intro", "1");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <script>
@@ -2386,6 +2464,13 @@
         document.body.classList.add("light");
       }
     </script>
+    <div class="sv-intro" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <path d="M50 2 L59 41 L98 50 L59 59 L50 98 L41 59 L2 50 L41 41 Z" fill="#c9a24b"/>
+        <path d="M50 22 L55.8 44.2 L78 50 L55.8 55.8 L50 78 L44.2 55.8 L22 50 L44.2 44.2 Z" transform="rotate(45 50 50)" fill="#e6c877"/>
+        <circle cx="50" cy="50" r="4.5" fill="#15222b"/>
+      </svg>
+    </div>
     <div class="sv-progress" aria-hidden="true"></div>
     <header class="site">
       <div class="wrap header-in">
@@ -3728,8 +3813,10 @@
         };
         if (themeBtn) {
           themeBtn.addEventListener("click", function () {
-            document.body.classList.toggle("light");
-            syncTheme();
+            (window.svSwap || function (f) { f(); })(function () {
+              document.body.classList.toggle("light");
+              syncTheme();
+            }, themeBtn, "theme");
           });
           syncTheme();
         }
@@ -4263,8 +4350,12 @@
           applyMediaLang(lang);
         }
         applyMediaLang(currentPageLang());
-        if (pageLangEn) pageLangEn.addEventListener("click", function () { setPageLang("en"); });
-        if (pageLangEs) pageLangEs.addEventListener("click", function () { setPageLang("es"); });
+        var swapLang = function (lang, btn) {
+          if (currentPageLang() === lang) return;
+          (window.svSwap || function (f) { f(); })(function () { setPageLang(lang); }, btn, "lang");
+        };
+        if (pageLangEn) pageLangEn.addEventListener("click", function () { swapLang("en", pageLangEn); });
+        if (pageLangEs) pageLangEs.addEventListener("click", function () { swapLang("es", pageLangEs); });
         setPageLang(currentPageLang());
 
         /* Year */
@@ -4820,6 +4911,154 @@
           near.disconnect(); build();
         }, { rootMargin: "1600px 0px" });
         near.observe(grid);
+      })();
+    </script>
+    <script id="sv-nivel-js">
+      /* Al nivel de las webs premiadas: telón de entrada, títulos palabra a palabra, cifras que
+         cuentan, cortina en las imágenes, tema con círculo y cursor con imán. Todo se apaga con
+         movimiento reducido y nada de esto cambia textos, precios ni enlaces. */
+      (function () {
+        var root = document.documentElement;
+        var mm = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+        var reduced = mm("(prefers-reduced-motion: reduce)");
+
+        /* Telón: se retira solo por hoja de estilos; aquí solo se quita del todo al acabar. */
+        var intro = document.querySelector(".sv-intro");
+        if (intro) {
+          setTimeout(function () {
+            root.classList.remove("sv-intro-on");
+            if (intro.parentNode) intro.parentNode.removeChild(intro);
+          }, root.classList.contains("sv-intro-on") ? 1500 : 0);
+        }
+
+        /* Cambio de tema y de idioma con transición de vista donde exista. */
+        window.svSwap = function (fn, btn, kind) {
+          if (reduced || !document.startViewTransition) { fn(); return; }
+          if (kind === "theme" && btn) {
+            var r = btn.getBoundingClientRect();
+            root.style.setProperty("--vt-x", Math.round(r.left + r.width / 2) + "px");
+            root.style.setProperty("--vt-y", Math.round(r.top + r.height / 2) + "px");
+            root.classList.add("vt-theme");
+          }
+          try {
+            var t = document.startViewTransition(fn);
+            setTimeout(function () { root.classList.remove("vt-theme"); }, 1400);
+            t.finished.then(function () { root.classList.remove("vt-theme"); }, function () { root.classList.remove("vt-theme"); });
+          } catch (e) { root.classList.remove("vt-theme"); fn(); }
+        };
+
+        if (reduced || !("IntersectionObserver" in window)) return;
+
+        /* Títulos de sección palabra a palabra. */
+        var heads = Array.prototype.slice.call(document.querySelectorAll("section.block h2")).filter(function (h) {
+          return !h.id && !h.querySelector("a, button, input, svg, img");
+        });
+        heads.forEach(function (h) {
+          var n = 0;
+          var walk = function (node) {
+            Array.prototype.slice.call(node.childNodes).forEach(function (ch) {
+              if (ch.nodeType === 3) {
+                if (!ch.nodeValue.trim()) return;
+                var frag = document.createDocumentFragment();
+                ch.nodeValue.split(/(\s+)/).forEach(function (p) {
+                  if (!p) return;
+                  if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+                  var w = document.createElement("span"); w.className = "sw";
+                  var wi = document.createElement("span"); wi.className = "swi";
+                  wi.style.setProperty("--wi", n++); wi.textContent = p;
+                  w.appendChild(wi); frag.appendChild(w);
+                });
+                ch.parentNode.replaceChild(frag, ch);
+              } else if (ch.nodeType === 1) {
+                if (ch.getAttribute("data-l")) n = 0;
+                walk(ch);
+              }
+            });
+          };
+          walk(h);
+          h.classList.add("sv-split");
+        });
+        var vh = window.innerHeight || 800;
+        var hio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("sv-said"); hio.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -12% 0px" });
+        heads.forEach(function (h) {
+          if (h.getBoundingClientRect().top < vh * 0.88) {
+            requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add("sv-said"); }); });
+          } else hio.observe(h);
+        });
+
+        /* Cifras que cuentan hasta su valor real, que es el que queda escrito al terminar. */
+        var counts = document.querySelectorAll(".figure .count");
+        var cio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            cio.unobserve(e.target);
+            var el = e.target, end = parseInt(el.getAttribute("data-count") || el.textContent, 10);
+            if (!(end > 0)) return;
+            var t0 = performance.now(), dur = end > 100 ? 1600 : 1100;
+            var step = function (now) {
+              var k = Math.min(1, (now - t0) / dur), v = 1 - Math.pow(2, -10 * k);
+              if (k < 1) { el.textContent = Math.round(end * v); requestAnimationFrame(step); }
+              else el.textContent = el.getAttribute("data-count") || String(end);
+            };
+            el.textContent = "0";
+            requestAnimationFrame(step);
+          });
+        }, { threshold: 0.6 });
+        Array.prototype.forEach.call(counts, function (el) { cio.observe(el); });
+
+        /* Cortina sobre las ilustraciones grandes. */
+        var arts = document.querySelectorAll(".hero-art");
+        var aio = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("sv-said"); aio.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -10% 0px" });
+        Array.prototype.forEach.call(arts, function (a) {
+          if (a.getBoundingClientRect().top < vh) return;
+          a.classList.add("sv-wipe");
+          aio.observe(a);
+        });
+        Array.prototype.forEach.call(arts, function (a) {
+          a.addEventListener("transitionend", function () { a.classList.remove("sv-wipe"); }, true);
+        });
+
+        /* Cursor de anillo y botones con imán: solo con ratón. */
+        if (!mm("(hover: hover) and (pointer: fine)")) return;
+        var cur = document.createElement("div");
+        cur.className = "sv-cursor"; cur.setAttribute("aria-hidden", "true");
+        document.body.appendChild(cur);
+        var x = -100, y = -100, cx = x, cy = y, running = false;
+        var tick = function () {
+          cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;
+          cur.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+          if (Math.abs(x - cx) > 0.3 || Math.abs(y - cy) > 0.3) requestAnimationFrame(tick); else running = false;
+        };
+        var hot = "a, button, summary, label, .card, [role=button], input, select";
+        document.addEventListener("pointermove", function (e) {
+          if (e.pointerType !== "mouse") return;
+          x = e.clientX; y = e.clientY;
+          cur.classList.add("is-on");
+          cur.classList.toggle("is-big", !!(e.target.closest && e.target.closest(hot)));
+          if (!running) { running = true; requestAnimationFrame(tick); }
+        }, { passive: true });
+        document.addEventListener("pointerdown", function () { cur.classList.add("is-down"); });
+        document.addEventListener("pointerup", function () { cur.classList.remove("is-down"); });
+        document.documentElement.addEventListener("mouseleave", function () { cur.classList.remove("is-on"); });
+
+        Array.prototype.forEach.call(document.querySelectorAll(".btn"), function (b) {
+          b.classList.add("sv-mag");
+          b.addEventListener("pointermove", function (e) {
+            if (e.pointerType !== "mouse") return;
+            var r = b.getBoundingClientRect();
+            var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+            b.style.translate = (dx * 6).toFixed(1) + "px " + (dy * 4 - 2).toFixed(1) + "px";
+          });
+          b.addEventListener("pointerleave", function () { b.style.translate = ""; });
+        });
       })();
     </script>
   </body>
