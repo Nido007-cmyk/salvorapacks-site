@@ -1259,8 +1259,8 @@
       a:focus-visible, button:focus-visible, summary:focus-visible, .q-opts label:focus-within {
         outline: 2px solid var(--gold-bright); outline-offset: 3px; border-radius: 6px;
       }
-      .rv .reveal { opacity: 0; transform: translateY(30px); }
-      .rv .reveal.in { opacity: 1; transform: none; transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.21, 1), transform 0.9s cubic-bezier(0.22, 0.61, 0.21, 1); }
+      .rv .reveal:not(.in) { opacity: 0; transform: translateY(18px); }
+      .rv .reveal.in { opacity: 1; transform: none; transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.21, 1), transform 0.6s cubic-bezier(0.22, 0.61, 0.21, 1); }
       .rv .reveal.done { transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; transition-delay: 0s !important; }
 
       /* ---------- Card media: the real cover, and a real page inside ---------- */
@@ -1873,6 +1873,43 @@
          grande. El número vuelve al tamaño y al dorado de su cifra. */
       .figure b span { font-size: inherit; letter-spacing: inherit; text-transform: none; color: inherit; }
 
+
+      /* ---------- PR 1: lo que frenaba la compra ---------- */
+      /* La página no se arrastra de lado: la huella SHA-256 de NIDO (64
+         caracteres seguidos) se parte en el teléfono en lugar de empujar. */
+      html, body { overflow-x: clip; }
+      code { overflow-wrap: anywhere; word-break: break-word; }
+      .nido-in > *, .hero-in > *, .featured > *, .pause-in > * { min-width: 0; }
+
+      /* Tarjetas alineadas: el precio y el botón van siempre abajo, a la
+         misma altura en toda la fila; los enlaces de instalación y de aviso
+         quedan encima, en letra pequeña. */
+      .card { display: flex; flex-direction: column; }
+      .card > .card-foot { order: 3; margin-top: auto; padding-top: 18px; }
+      .card > .card-install, .card > .legal-health { order: 2; margin: 8px 0 0; font-size: 14px; line-height: 1.45; }
+      .card > .legal-health a { color: var(--text-faint); text-underline-offset: 3px; }
+      .card > .spec { order: 1; }
+      .card > .card-media, .card > .card-top, .card > h3, .card > .es-name, .card > .desc { order: 0; }
+
+      /* La promesa de reembolsos, una sola vez para todo el catálogo. */
+      .catalog-promise {
+        margin: 22px 0 26px; padding: 14px 18px; max-width: 62em;
+        border: 1px solid var(--line-gold); border-radius: var(--radius);
+        background: rgba(201, 162, 75, 0.07);
+        font-size: 15px; line-height: 1.55; color: var(--text-dim);
+      }
+      .catalog-promise b { color: var(--text); }
+      .catalog-promise a { color: var(--gold-bright); text-underline-offset: 3px; white-space: nowrap; }
+
+      /* En escritorio los dos grupos de filtros caben en una fila más baja. */
+      @media (min-width: 1100px) {
+        .sv-filtros { display: flex; flex-wrap: wrap; align-items: center; column-gap: 26px; padding-top: 10px; padding-bottom: 10px; }
+        .sv-filtros .filtros + .filtros { margin-top: 0; }
+        .sv-filtros .sv-fl { min-width: 0; }
+        .sv-filtros .filtro { min-height: 36px; padding: 6px 13px; font-size: 15px; }
+        .sv-count { flex-basis: 100%; margin-top: 6px; }
+        #catalogo section[id] { scroll-margin-top: 150px; }
+      }
       @media print { .sv-bar, .sv-filtros { display: none !important; } }
       /* Corrección de la auditoría 2026-11-11: en escritorio ancho los textos
          de la cabecera no se parten en dos líneas. */
@@ -2326,25 +2363,6 @@
         <p class="sv-count" id="svCount" role="status"></p>
       </div>
 
-      <!-- ============ LIBRO INFANTIL ============ -->
-      <section class="block" id="libro" style="padding-bottom: 8px">
-        <div class="wrap">
-          <div class="featured reveal">
-            <div>
-              <span class="tag"><span data-l="en">New · For children</span><span data-l="es">Nuevo · Para niños</span></span>
-              <h2><span data-l="en">I learn to keep myself safe</span><span data-l="es">Aprendo a cuidarme</span></h2>
-              <p><span data-l="en">Our interactive safety book for children, narrated in Spanish and in English. Every chapter teaches one whole action, lets the child practice it in order, and closes with the line: I know what to do. The first chapter is here on the site, whole and free.</span><span data-l="es">Nuestro libro interactivo de seguridad para niños, narrado en español y en inglés. Cada capítulo enseña una acción completa, deja que el niño la practique en orden y cierra con la frase: yo sé qué hacer. El primer capítulo está aquí en la web, entero y gratis.</span></p>
-              <div class="hero-ctas">
-                <a class="btn btn-gold" href="/aprendo-a-cuidarme.html"><span data-l="en">See the book</span><span data-l="es">Mira el libro</span></a>
-                <a class="btn btn-ghost" href="/prueba-libro-7h3x/"><span data-l="en">Play the first chapter free</span><span data-l="es">Juega gratis el primer capítulo</span></a>
-              </div>
-            </div>
-            <figure class="hero-art" style="margin: 0">
-              <img src="img/portada-libro-infantil.webp" width="880" height="586" loading="lazy" decoding="async" alt="Watercolor cover of the first chapter of Aprendo a cuidarme: a small house and Luz, the gold star who guides the book" data-alt-en="Watercolor cover of the first chapter of Aprendo a cuidarme: a small house and Luz, the gold star who guides the book" data-alt-es="Portada en acuarela del primer capítulo de Aprendo a cuidarme: una casita y Luz, la estrella dorada que guía el libro" />
-            </figure>
-          </div>
-        </div>
-      </section>
 
       <section class="block" id="packs" style="padding-top: 8px">
         <div class="wrap">
@@ -2355,6 +2373,7 @@
             <p class="es" data-l="es">Cada pack funciona sin conexión e incluye su edición legible completa. Compra el tema que necesitas, o toma la Colección de arriba y llévate los <span data-cf="packs">20</span> packs de una vez.</p>
             <p data-l="en">How we check: every guide cites its official sources inside, so you can read them yourself. Every pack carries a verification file with the fingerprint of each file it holds, and our signature over the pack. The NIDO app checks that signature before it accepts a pack, so a pack that was changed after signing, or that did not come from us, does not get in.</p>
             <p class="es" data-l="es">Cómo lo comprobamos: cada guía cita dentro sus fuentes oficiales, para que puedas leerlas tú mismo. Cada pack lleva un archivo de verificación con la huella de cada archivo que contiene, y nuestra firma sobre el pack. La app NIDO comprueba esa firma antes de aceptar un pack, así que un pack cambiado después de firmar, o que no venga de nosotros, no entra.</p>
+            <p class="catalog-promise"><span data-l="en"><b>Our word on every product:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. <a href="/reembolsos.html">Read the refund policy</a></span><span data-l="es"><b>Nuestra palabra en cada producto:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado. <a href="/reembolsos.html">Lee la política de reembolsos</a></span></p>
           </div>
           <div class="grid">
             <article class="card free reveal" data-tipo="packs" data-tema="emergencias">
@@ -2369,7 +2388,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/esencial"><span data-l="en">Get it</span><span data-l="es">Conseguirlo</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
                     <p class="card-install"><a href="producto/paquete-esencial.html"><span data-l="en">See the Essential Pack page</span><span data-l="es">Ver la página del Paquete Esencial</span></a></p>
             </article>
@@ -2386,7 +2404,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/reparaciones"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
 
             <article class="card reveal" data-tipo="packs" data-tema="cuidado">
@@ -2401,7 +2418,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/cuidado-mayores"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2417,7 +2433,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/conservacion"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
 
             <article class="card reveal" data-tipo="packs" data-tema="emergencias">
@@ -2432,7 +2447,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/huracanes"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2448,7 +2462,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/carretera"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2464,7 +2477,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/huerta"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
 
             <article class="card reveal" data-tipo="packs" data-tema="emergencias">
@@ -2479,7 +2491,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/frio"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2495,7 +2506,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/paquete-familia"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2511,7 +2521,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/paquete-cocina"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2527,7 +2536,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/emergencias-casa"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2543,7 +2551,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/mascotas"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2559,7 +2566,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/desastres"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2575,7 +2581,6 @@
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/calor-desierto"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
             <p class="card-install"><a href="/instalar-tu-pack/"><span data-l="en">How to install it in NIDO</span><span data-l="es">Cómo instalarlo en NIDO</span></a></p>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2590,7 +2595,6 @@
                 <span class="price">$19</span>
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/audio-emergencias"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2605,7 +2609,6 @@
                 <span class="price">$19</span>
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/audio-calor-desierto"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2620,7 +2623,6 @@
                 <span class="price">$19</span>
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/audio-mascotas"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2635,7 +2637,6 @@
                 <span class="price">$4.99</span>
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/manual-emergencias"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2650,7 +2651,6 @@
                 <span class="price">$3.99</span>
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/invierno"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2665,7 +2665,6 @@
                 <span class="price">$8.99</span>
                 <a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/audiolibro-invierno"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
           </div>
@@ -2714,7 +2713,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/carpeta-familiar"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirla en Gumroad</span></a> <a class="btn btn-ghost btn-sm" href="https://www.etsy.com/listing/4612303247"><span data-l="en">See it on Etsy</span><span data-l="es">Verla en Etsy</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2729,7 +2727,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/carpeta-cuidador"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirla en Gumroad</span></a> <a class="btn btn-ghost btn-sm" href="https://www.etsy.com/listing/4612959154"><span data-l="en">See it on Etsy</span><span data-l="es">Verla en Etsy</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2744,7 +2741,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/carpeta-hogar"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirla en Gumroad</span></a> <a class="btn btn-ghost btn-sm" href="https://www.etsy.com/listing/4612962932"><span data-l="en">See it on Etsy</span><span data-l="es">Verla en Etsy</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
 
             <article class="card reveal" data-tipo="plantillas" data-tema="dinero cuidado">
@@ -2758,7 +2754,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/facturas-medicas"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirla en Gumroad</span></a> <a class="btn btn-ghost btn-sm" href="https://www.etsy.com/listing/4612966850"><span data-l="en">See it on Etsy</span><span data-l="es">Verla en Etsy</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2773,7 +2768,6 @@
                 <span class="price">$14.99</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/kit-inquilino"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirlo en Gumroad</span></a> <a class="btn btn-ghost btn-sm" href="https://www.etsy.com/listing/4612958849"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
 
             <article class="card reveal" data-tipo="plantillas" data-tema="dinero">
@@ -2787,7 +2781,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://salvorapacks.gumroad.com/l/papeles-impuestos"><span data-l="en">Get it on Gumroad</span><span data-l="es">Conseguirla en Gumroad</span></a> <a class="btn btn-ghost btn-sm" href="https://www.etsy.com/listing/4612979936"><span data-l="en">See it on Etsy</span><span data-l="es">Verla en Etsy</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
           </div>
         </div>
@@ -2821,7 +2814,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4613238352"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/planificador-hogar"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
             <article class="card reveal" data-tipo="plantillas" data-tema="cuidado">
               <div class="card-media"><img class="cm-cover" src="img/portada-por-si-acaso.webp" srcset="img/portada-por-si-acaso.webp 720w, img/portada-por-si-acaso-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Just in Case Binder cover" data-alt-en="Just in Case Binder cover" data-alt-es="Portada de Carpeta Por si acaso" /><img class="cm-inside" src="img/interior-por-si-acaso.webp" srcset="img/interior-por-si-acaso.webp 720w, img/interior-por-si-acaso-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="450" loading="lazy" decoding="async" alt="A real sheet from the Just in Case Binder" aria-hidden="true" /><span class="cm-tag"><span data-l="en">Inside</span><span class="lg-sep"> · </span><span data-l="es">Por dentro</span></span></div>
@@ -2835,7 +2827,6 @@
                 <span class="price">$25</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4613241276"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/carpeta-por-si-acaso"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
             <article class="card reveal" data-tipo="plantillas" data-tema="dinero">
@@ -2850,7 +2841,6 @@
                 <span class="price">$14.99</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4613243238"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/presupuesto-sueldo"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
             <article class="card reveal" data-tipo="plantillas" data-tema="cuidado">
               <div class="card-media"><img class="cm-cover" src="img/portada-demencia.webp" srcset="img/portada-demencia.webp 720w, img/portada-demencia-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Dementia Care Binder cover" data-alt-en="Dementia Care Binder cover" data-alt-es="Portada de la Carpeta de demencia" /><img class="cm-inside" src="img/interior-demencia.webp" srcset="img/interior-demencia.webp 720w, img/interior-demencia-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="450" loading="lazy" decoding="async" alt="A real sheet from the Dementia Care Binder: the person sheet" data-alt-en="A real sheet from the Dementia Care Binder: the person sheet" data-alt-es="Una hoja real de la Carpeta de demencia: la hoja de la persona" aria-hidden="true" /><span class="cm-tag"><span data-l="en">Inside</span><span class="lg-sep"> · </span><span data-l="es">Por dentro</span></span></div>
@@ -2864,7 +2854,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4613902494"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/carpeta-demencia"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
             <article class="card reveal" data-tipo="plantillas" data-tema="dinero">
@@ -2879,7 +2868,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4613956828/paycheck-budget-spreadsheet-for-google"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/presupuesto-vivo"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
             <article class="card reveal" data-tipo="plantillas" data-tema="dinero">
               <div class="card-media"><img class="cm-cover" src="img/portada-pequena-empresa.webp" srcset="img/portada-pequena-empresa.webp 720w, img/portada-pequena-empresa-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="405" loading="lazy" decoding="async" alt="Small Business Binder cover" data-alt-en="Small Business Binder cover" data-alt-es="Portada de Carpeta de la pequeña empresa" /><img class="cm-inside" src="img/interior-pequena-empresa.webp" srcset="img/interior-pequena-empresa.webp 720w, img/interior-pequena-empresa-360.webp 360w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 47vw, 372px" width="720" height="450" loading="lazy" decoding="async" alt="A real sheet from the Small Business Binder: the monthly income register" aria-hidden="true" /><span class="cm-tag"><span data-l="en">Inside</span><span class="lg-sep"> · </span><span data-l="es">Por dentro</span></span></div>
@@ -2893,7 +2881,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4614029488/small-business-binder-income-and-expense"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/carpeta-pequena-empresa"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
 
             <article class="card reveal" data-tipo="plantillas" data-tema="cuidado dinero">
@@ -2908,7 +2895,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4614643350/off-to-college-binder-documents-for-a"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/carpeta-universidad"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2924,7 +2910,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4614704552/divorce-and-custody-paperwork-binder"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/carpeta-divorcio-custodia"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             <p class="legal-health"><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></p>
       </article>
 
@@ -2940,7 +2925,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4614746855/self-employed-driver-log-kit-mileage-log"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/kit-conductor"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
 
             <article class="card reveal" data-tipo="plantillas" data-tema="dinero">
@@ -2955,7 +2939,6 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4614814651/market-stall-log-kit-daily-sales"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/kit-puesto"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
 
             <article class="card reveal" data-tipo="plantillas" data-tema="dinero">
@@ -2970,12 +2953,31 @@
                 <span class="price">$19</span>
                 <span class="card-btns"><a class="btn btn-gold btn-sm" href="https://www.etsy.com/listing/4614956199/small-contractor-job-site-logbook-kit"><span data-l="en">See it on Etsy</span><span data-l="es">Verlo en Etsy</span></a> <a class="btn btn-ghost btn-sm" href="https://salvorapacks.gumroad.com/l/kit-obra"><span data-l="en">On Gumroad</span><span data-l="es">En Gumroad</span></a></span>
               </div>
-              <p class="card-guarantee"><span data-l="en"><b>Our word:</b> sales are final, and if a file is defective we repair it or replace it with a working copy. An accidental duplicate is refunded, and no legal right of yours is limited. </span><span style="font-style: italic;" data-l="es"><b>Nuestra palabra:</b> las ventas son finales, y si un archivo es defectuoso lo reparamos o lo sustituimos por una copia que funcione. La compra duplicada por accidente se reembolsa, y ningún derecho legal tuyo queda limitado.</span></p>
             </article>
           </div>
         </div>
       </section>
       </div><!-- /#catalogo -->
+
+      <!-- ============ LIBRO INFANTIL ============ -->
+      <section class="block" id="libro">
+        <div class="wrap">
+          <div class="featured reveal">
+            <div>
+              <span class="tag"><span data-l="en">New · For children</span><span data-l="es">Nuevo · Para niños</span></span>
+              <h2><span data-l="en">I learn to keep myself safe</span><span data-l="es">Aprendo a cuidarme</span></h2>
+              <p><span data-l="en">Our interactive safety book for children, narrated in Spanish and in English. Every chapter teaches one whole action, lets the child practice it in order, and closes with the line: I know what to do. The first chapter is here on the site, whole and free.</span><span data-l="es">Nuestro libro interactivo de seguridad para niños, narrado en español y en inglés. Cada capítulo enseña una acción completa, deja que el niño la practique en orden y cierra con la frase: yo sé qué hacer. El primer capítulo está aquí en la web, entero y gratis.</span></p>
+              <div class="hero-ctas">
+                <a class="btn btn-gold" href="/aprendo-a-cuidarme.html"><span data-l="en">See the book</span><span data-l="es">Mira el libro</span></a>
+                <a class="btn btn-ghost" href="/prueba-libro-7h3x/"><span data-l="en">Play the first chapter free</span><span data-l="es">Juega gratis el primer capítulo</span></a>
+              </div>
+            </div>
+            <figure class="hero-art" style="margin: 0">
+              <img src="img/portada-libro-infantil.webp" width="880" height="586" loading="lazy" decoding="async" alt="Watercolor cover of the first chapter of Aprendo a cuidarme: a small house and Luz, the gold star who guides the book" data-alt-en="Watercolor cover of the first chapter of Aprendo a cuidarme: a small house and Luz, the gold star who guides the book" data-alt-es="Portada en acuarela del primer capítulo de Aprendo a cuidarme: una casita y Luz, la estrella dorada que guía el libro" />
+            </figure>
+          </div>
+        </div>
+      </section>
 
       <!-- ============ NIDO ============ -->
       <section class="block" id="nido">
@@ -3342,50 +3344,44 @@
           dispSet();
         }
 
-        /* Reveal on scroll (once) + count-up figures */
-        var revealEls = document.querySelectorAll(".reveal");
-        var counters = document.querySelectorAll(".count");
-        if ("IntersectionObserver" in window && !reduced) {
-          document.documentElement.classList.add("rv");
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-              if (en.isIntersecting) {
-                en.target.classList.add("in");
-                io.unobserve(en.target);
-                var el = en.target;
-                setTimeout(function () { el.classList.add("done"); }, 1000);
-              }
-            });
-          }, { threshold: 0.12 });
+        /* Aparición al bajar. El contenido nunca se queda escondido: todo lo
+           que ya está por encima o dentro de la pantalla se muestra de golpe,
+           también si se baja muy rápido o se salta con un enlace. Las cifras
+           se ven siempre con su valor real, sin contar hacia arriba. */
+        var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+        if ("IntersectionObserver" in window && !reduced && revealEls.length) {
+          var vh0 = window.innerHeight || document.documentElement.clientHeight;
           revealEls.forEach(function (el) {
+            if (el.getBoundingClientRect().top < vh0) el.classList.add("in", "done");
+          });
+          document.documentElement.classList.add("rv");
+          var pend = revealEls.filter(function (el) { return !el.classList.contains("in"); });
+          var showUpTo = function () {
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            pend = pend.filter(function (el) {
+              if (el.getBoundingClientRect().top < vh * 0.95) {
+                el.classList.add("in");
+                setTimeout(function () { el.classList.add("done"); }, 800);
+                return false;
+              }
+              return true;
+            });
+            if (!pend.length) { io.disconnect(); window.removeEventListener("scroll", onScr); }
+          };
+          var io = new IntersectionObserver(function () { showUpTo(); }, { rootMargin: "0px 0px -5% 0px", threshold: 0 });
+          pend.forEach(function (el) {
             var sibs = Array.prototype.filter.call(el.parentNode.children, function (n) { return n.classList && n.classList.contains("reveal"); });
             var idx = sibs.indexOf(el);
-            el.style.transitionDelay = ((idx > 0 ? idx % 4 : 0) * 90) + "ms";
+            el.style.transitionDelay = ((idx > 0 ? idx % 3 : 0) * 70) + "ms";
             io.observe(el);
           });
-
-          var runCounter = function (el) {
-            var target = parseInt(el.getAttribute("data-count"), 10);
-            if (isNaN(target)) return;
-            var start = null, dur = 1300;
-            var step = function (ts) {
-              if (!start) start = ts;
-              var p = Math.min((ts - start) / dur, 1);
-              var eased = 1 - Math.pow(1 - p, 3);
-              el.textContent = Math.round(target * eased).toLocaleString("en-US");
-              if (p < 1) requestAnimationFrame(step);
-            };
-            requestAnimationFrame(step);
+          var scrTick = false;
+          var onScr = function () {
+            if (scrTick) return;
+            scrTick = true;
+            requestAnimationFrame(function () { scrTick = false; showUpTo(); });
           };
-          var cio = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-              if (en.isIntersecting) {
-                runCounter(en.target);
-                cio.unobserve(en.target);
-              }
-            });
-          }, { threshold: 0.4 });
-          counters.forEach(function (el) { cio.observe(el); });
+          window.addEventListener("scroll", onScr, { passive: true });
         }
 
 
@@ -3825,8 +3821,6 @@
               var ve = (estado.tipo === "todos" || c.getAttribute("data-tipo") === estado.tipo) &&
                        (estado.tema === "todos" || temas.indexOf(" " + estado.tema + " ") !== -1);
               c.classList.toggle("filtro-oculta", !ve);
-              var g = c.nextElementSibling;
-              if (g && g.classList.contains("card-guarantee")) g.classList.toggle("filtro-oculta", !ve);
               c.classList.remove("sv-pop");
               if (ve) {
                 n++;
