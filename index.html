@@ -23,14 +23,15 @@
     <meta property="og:title" content="SALVORA PACKS · Official store · Emergency knowledge that works offline" />
     <meta property="og:description" content="SALVORA PACKS: emergency knowledge packs we checked line by line against official sources. They work with no connection at all. No accounts, no subscriptions, no DRM. You download once and the files are yours." />
     <meta property="og:url" content="https://salvorapacks.com/" />
-    <meta property="og:image" content="https://salvorapacks.com/img/ilustracion-carpeta.webp" />
-    <meta property="og:image:width" content="880" />
-    <meta property="og:image:height" content="587" />
+    <meta property="og:image" content="https://salvorapacks.com/img/og-salvora.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Illustration of an open emergency binder with checklists, a first aid pouch, flashlight, water bottle, blanket and radio, under a gold compass star" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SALVORA PACKS · Official store · Emergency knowledge that works offline" />
     <meta name="twitter:description" content="SALVORA PACKS: emergency knowledge packs we checked line by line against official sources. They work with no connection at all. No accounts, no subscriptions, no DRM. You download once and the files are yours." />
-    <meta name="twitter:image" content="https://salvorapacks.com/img/ilustracion-carpeta.webp" />
+    <meta name="twitter:image" content="https://salvorapacks.com/img/og-salvora.jpg" />
     <meta name="twitter:image:alt" content="Illustration of an open emergency binder with checklists, a first aid pouch, flashlight, water bottle, blanket and radio, under a gold compass star" />
     <script type="application/ld+json">
 {
@@ -922,7 +923,224 @@
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin-normal-300-900.woff2" crossorigin />
     <link rel="preload" as="image" href="img/ilustracion-carpeta.webp" imagesrcset="img/ilustracion-carpeta.webp 880w, img/ilustracion-carpeta-440.webp 440w" imagesizes="(max-width: 960px) 92vw, 560px" fetchpriority="high" />
     <title>SALVORA PACKS · Official store · Emergency knowledge that works offline</title>
-    <link href="/fonts/fonts.css" rel="stylesheet" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sourcesans3-latin-normal-400.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sourcesans3-latin-normal-600.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/spectral-latin-normal-700.woff2" crossorigin />
+    <!-- Las fuentes van escritas aquí (copia de /fonts/fonts.css) para no esperar una petición más antes de pintar. -->
+    <style>
+      /* Mientras llegan las fuentes, el texto sale con una letra del sistema ajustada a sus mismas medidas,
+         así que al cambiar de letra nada se mueve de sitio (medidas comparando el ancho real de los textos de la página). */
+      @font-face {
+        font-family: 'Source Sans 3 Fallback'; font-weight: 400;
+        src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans');
+        size-adjust: 93.5%; ascent-override: 109.52%; descent-override: 42.78%; line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Source Sans 3 Fallback'; font-weight: 600;
+        src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Liberation Sans Bold');
+        size-adjust: 89%; ascent-override: 115.06%; descent-override: 44.94%; line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Source Sans 3 Fallback'; font-weight: 700 900;
+        src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Bold'), local('Helvetica-Bold'), local('Liberation Sans Bold');
+        size-adjust: 91.3%; ascent-override: 112.16%; descent-override: 43.81%; line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Fraunces Fallback'; font-weight: 300 900;
+        src: local('Georgia');
+        size-adjust: 87.2%; ascent-override: 112.16%; descent-override: 29.24%; line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Spectral Fallback'; font-weight: 400;
+        src: local('Georgia');
+        size-adjust: 100.3%; ascent-override: 105.58%; descent-override: 46.16%; line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: 'Spectral Fallback'; font-weight: 600 900;
+        src: local('Georgia Bold'), local('Georgia-Bold');
+        size-adjust: 89.9%; ascent-override: 117.8%; descent-override: 51.5%; line-gap-override: 0%;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: italic;
+        font-weight: 300 900;
+        font-display: swap;
+        src: url(/fonts/fraunces-latin-ext-italic-300-900.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: italic;
+        font-weight: 300 900;
+        font-display: swap;
+        src: url(/fonts/fraunces-latin-italic-300-900.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 300 900;
+        font-display: swap;
+        src: url(/fonts/fraunces-latin-ext-normal-300-900.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Fraunces';
+        font-style: normal;
+        font-weight: 300 900;
+        font-display: swap;
+        src: url(/fonts/fraunces-latin-normal-300-900.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-ext-normal-400.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-normal-400.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-ext-normal-600.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-normal-600.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-ext-normal-700.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Source Sans 3';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/sourcesans3-latin-normal-700.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-ext-italic-400.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-italic-400.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-ext-normal-400.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-normal-400.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-ext-normal-500.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-normal-500.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-ext-normal-600.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-normal-600.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      /* latin-ext */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-ext-normal-700.woff2) format('woff2');
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      /* latin */
+      @font-face {
+        font-family: 'Spectral';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url(/fonts/spectral-latin-normal-700.woff2) format('woff2');
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+    </style>
     <style>
       /* ---------- Variables de marca ---------- */
       :root {
@@ -944,9 +1162,9 @@
           --text-dim: #b3c0c6;
           --text-faint: #8a9ea8;
           --radius: 10px;
-          --serif: "Spectral", Georgia, "Times New Roman", serif;
-          --display: "Fraunces", "Spectral", Georgia, serif;
-          --sans: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+          --serif: "Spectral", "Spectral Fallback", Georgia, "Times New Roman", serif;
+          --display: "Fraunces", "Fraunces Fallback", "Spectral", Georgia, serif;
+          --sans: "Source Sans 3", "Source Sans 3 Fallback", "Segoe UI", Helvetica, Arial, sans-serif;
         }
       /* =====================================================================
          Diseño y movimiento (PR 2). Todo lo que se mueve usa transform y
@@ -2153,16 +2371,17 @@
       .hero-star svg { transition: opacity 0.9s ease; }
       .hero-star.gl-on .hero-star-gl { opacity: 1; }
       /* En ordenador la estrella pasa por delante de la esquina de la ilustración, como un sello. */
-      @media (min-width: 961px) { .hero-star.gl-on { z-index: 2; top: 10px; right: 8px; width: 270px; height: 270px; } }
+      @media (min-width: 961px) { html.sv-gl .hero-star, .hero-star.gl-on { z-index: 2; top: 10px; right: 8px; width: 270px; height: 270px; } }
       .hero-star.gl-on svg { opacity: 0; }
       /* En teléfono la estrella en 3D se dibuja con fuerza y tapaba el titular:
          se queda pequeña en la esquina, junto a la primera línea, y detrás del texto. */
       @media (max-width: 620px) {
-        .hero-star.gl-on { z-index: 0; top: 2px; right: 4px; width: 92px; height: 92px; }
-        .hero:has(.hero-star.gl-on) .hero-voice { padding-right: 84px; }
+        html.sv-gl .hero-star, .hero-star.gl-on { z-index: 0; top: 2px; right: 4px; width: 92px; height: 92px; }
+        html.sv-gl .hero .hero-voice, .hero:has(.hero-star.gl-on) .hero-voice { padding-right: 84px; }
       }
       @media (min-width: 621px) and (max-width: 960px) {
-        .hero-star.gl-on { z-index: 0; top: 14px; right: 20px; width: 140px; height: 140px; }
+        html.sv-gl .hero-star, .hero-star.gl-on { z-index: 0; top: 14px; right: 20px; width: 140px; height: 140px; }
+        html.sv-gl .hero .hero-voice, html.sv-gl .hero h1,
         .hero:has(.hero-star.gl-on) .hero-voice, .hero:has(.hero-star.gl-on) h1 { padding-right: 150px; }
       }
       .hero-star.gl-on::before {
@@ -2291,9 +2510,10 @@
       @media (prefers-reduced-motion: no-preference) {
         .card-media:not(.is-ready)::before { animation: svLoad 1.4s linear infinite; }
 
-        /* Arranque: una luz de oro y cobre que se mueve despacio detrás del titular. */
+        /* Arranque: una luz de oro y cobre que se mueve despacio detrás del titular.
+           Se agranda con scale y no con márgenes negativos, para que no cuente como salto al cargar. */
         .hero::before {
-            content: ""; position: absolute; inset: -25% -35%; z-index: 0; pointer-events: none;
+            content: ""; position: absolute; inset: 0; scale: 1.7 1.5; z-index: 0; pointer-events: none;
             background:
               radial-gradient(38% 30% at 22% 28%, rgba(230, 200, 119, 0.22), rgba(230, 200, 119, 0) 70%),
               radial-gradient(32% 28% at 78% 58%, rgba(184, 115, 51, 0.17), rgba(184, 115, 51, 0) 70%),
@@ -2444,6 +2664,31 @@
         .sv-mag { transition: translate 0.35s cubic-bezier(0.22, 0.61, 0.21, 1); }
       }
 
+      /* Los botones EN y ES tienen un ancho fijo: así no cambian de tamaño cuando llega
+         la fuente y la cabecera no da saltos al cargar. */
+      .lang-switch button { width: 39px; padding-left: 0; padding-right: 0; text-align: center; }
+      @media (max-width: 620px) {
+        .lang-switch button { width: 33px; }
+      }
+
+      /* ---------- 30. Detalles finos ---------- */
+      /* Al tocar en el teléfono, botones y tarjetas se hunden un poco: se nota que respondieron. */
+      .btn { transition: background 0.15s ease, border-color 0.15s ease, transform 0.18s ease, box-shadow 0.18s ease, scale 0.12s ease; }
+      @media (hover: none) {
+        .btn:active { scale: 0.96; }
+        .card:active, .covers-grid img:active { scale: 0.985; }
+      }
+      /* El horizonte del arranque: los cactus se dibujan de abajo arriba y el sol sube al cargar. */
+      .hero-horizon g[stroke] path { stroke-dasharray: 1; }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero-horizon g[stroke] path { animation: svDraw 1.3s cubic-bezier(0.22, 0.61, 0.21, 1) 0.7s both; }
+        .hero-horizon g[stroke] + g[stroke] path { animation-delay: 0.95s; }
+        .hero-horizon .az-sun { animation: svSunUp 1.8s cubic-bezier(0.22, 0.61, 0.21, 1) 0.4s both; }
+        .fx-in .az-sun { animation: svSunUp 1.8s cubic-bezier(0.22, 0.61, 0.21, 1) 0.4s both, azglow 8s ease-in-out 2.2s infinite; }
+      }
+      @keyframes svDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes svSunUp { from { translate: 0 46px; } to { translate: 0 0; } }
+
       @media (prefers-reduced-motion: reduce) {
         h2 .swi { transform: none; transition: none; }
         .sv-intro, .sv-cursor { display: none !important; }
@@ -2454,6 +2699,14 @@
         if (!window.sessionStorage.getItem("sv-intro") && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
           document.documentElement.classList.add("sv-intro-on");
           window.sessionStorage.setItem("sv-intro", "1");
+        }
+      } catch (e) {}
+      /* Si la estrella en 3D va a poder dibujarse, su hueco queda reservado desde el principio
+         y el titular no se mueve cuando aparece. */
+      try {
+        var svCn = navigator.connection;
+        if (window.WebGLRenderingContext && !(svCn && svCn.saveData) && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+          document.documentElement.classList.add("sv-gl");
         }
       } catch (e) {}
     </script>
@@ -2532,10 +2785,10 @@
               <rect x="0" y="106" width="1440" height="4"/>
             </g>
             <g stroke="#0a151c" stroke-width="11" stroke-linecap="round" fill="none">
-              <path d="M219,108 V42"/><path d="M219,68 H201 V52"/><path d="M219,60 H237 V46"/>
+              <path d="M219,108 V42" pathLength="1"/><path d="M219,68 H201 V52" pathLength="1"/><path d="M219,60 H237 V46" pathLength="1"/>
             </g>
             <g stroke="#0a151c" stroke-width="8" stroke-linecap="round" fill="none">
-              <path d="M1186,108 V64"/><path d="M1186,86 H1172 V74"/><path d="M1186,80 H1200 V68"/>
+              <path d="M1186,108 V64" pathLength="1"/><path d="M1186,86 H1172 V74" pathLength="1"/><path d="M1186,80 H1200 V68" pathLength="1"/>
             </g>
           </svg>
         </div>
@@ -2569,28 +2822,28 @@
           <div class="trust-item reveal">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8 Z" fill="#c9a24b"/></svg>
             <div>
-              <h3><span data-l="en">We check every line</span><span data-l="es">Revisamos cada línea</span></h3>
+              <h3 role="heading" aria-level="2"><span data-l="en">We check every line</span><span data-l="es">Revisamos cada línea</span></h3>
               <p><span data-l="en">We check every guide against the official sources cited inside it.</span><span data-l="es">Revisamos cada guía contra las fuentes oficiales citadas dentro de ella.</span></p>
             </div>
           </div>
           <div class="trust-item reveal">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12 a9 9 0 1 1 18 0 a9 9 0 1 1 -18 0" stroke="#c9a24b" stroke-width="2"/><path d="M8 15.5 L16 8.5" stroke="#c9a24b" stroke-width="2" stroke-linecap="round"/></svg>
             <div>
-              <h3><span data-l="en">Works with no connection</span><span data-l="es">Funciona sin conexión</span></h3>
+              <h3 role="heading" aria-level="2"><span data-l="en">Works with no connection</span><span data-l="es">Funciona sin conexión</span></h3>
               <p><span data-l="en">You download it once. After that you never need a connection again.</span><span data-l="es">Lo descargas una vez. Después no necesitas conexión nunca más.</span></p>
             </div>
           </div>
           <div class="trust-item reveal">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#c9a24b" stroke-width="2"/><path d="M4 21 c1.2 -3.6 4.2 -5.4 8 -5.4 s6.8 1.8 8 5.4" stroke="#c9a24b" stroke-width="2" stroke-linecap="round"/><path d="M5 4 L19 20" stroke="#c9a24b" stroke-width="2" stroke-linecap="round"/></svg>
             <div>
-              <h3><span data-l="en">No accounts and no subscriptions</span><span data-l="es">Sin cuentas y sin suscripciones</span></h3>
+              <h3 role="heading" aria-level="2"><span data-l="en">No accounts and no subscriptions</span><span data-l="es">Sin cuentas y sin suscripciones</span></h3>
               <p><span data-l="en">You buy once. There's nothing to sign up for and nothing renews.</span><span data-l="es">Compras una vez. No hay nada a lo que registrarse y nada se renueva.</span></p>
             </div>
           </div>
           <div class="trust-item reveal">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3 h8 l4 4 v14 a1 1 0 0 1 -1 1 H6 a1 1 0 0 1 -1 -1 V4 a1 1 0 0 1 1 -1 Z" stroke="#c9a24b" stroke-width="2" stroke-linejoin="round"/><path d="M14 3 v4 h4" stroke="#c9a24b" stroke-width="2" stroke-linejoin="round"/></svg>
             <div>
-              <h3><span data-l="en">Your files are yours</span><span data-l="es">Tus archivos son tuyos</span></h3>
+              <h3 role="heading" aria-level="2"><span data-l="en">Your files are yours</span><span data-l="es">Tus archivos son tuyos</span></h3>
               <p><span data-l="en">There's no DRM and nothing locks you in. Keep the files, copy them, print them.</span><span data-l="es">No hay DRM y nada te ata. Guarda los archivos, cópialos, imprímelos.</span></p>
             </div>
           </div>
@@ -3695,13 +3948,13 @@
         </div>
         <div class="foot-grid">
           <div>
-            <h4>SALVORA PACKS</h4>
+            <h4 role="heading" aria-level="3">SALVORA PACKS</h4>
             <p><span data-l="en">Emergency knowledge we check line by line, made to work without a connection. You download once and the files stay yours.</span><span data-l="es">Conocimiento de emergencia que revisamos línea por línea, hecho para funcionar sin conexión. Descargas una vez y los archivos quedan tuyos.</span></p>
             <p><span data-l="en">salvorapacks.com · Gumroad handles checkout and delivery · Prices in USD</span><span data-l="es">salvorapacks.com · Gumroad se encarga del pago y la entrega · Precios en USD</span></p>
             <p><span data-l="en">Made in Tucson, Arizona.</span> <span data-l="es">Hecho en Tucson, Arizona.</span></p>
           </div>
           <div>
-            <h4><span data-l="en">Store</span><span data-l="es">Tienda</span></h4>
+            <h4 role="heading" aria-level="3"><span data-l="en">Store</span><span data-l="es">Tienda</span></h4>
             <ul>
               <li><a href="#collection"><span data-l="en">The Complete Collection</span><span data-l="es">La Colección completa</span></a></li>
               <li><a href="#packs"><span data-l="en">Packs, books and audiobooks</span><span data-l="es">Packs, libros y audiolibros</span></a></li>
@@ -3712,7 +3965,7 @@
             </ul>
           </div>
           <div>
-            <h4><span data-l="en">Support</span><span class="lg-sep"> · </span><span data-l="es">Soporte</span></h4>
+            <h4 role="heading" aria-level="3"><span data-l="en">Support</span><span class="lg-sep"> · </span><span data-l="es">Soporte</span></h4>
             <p class="foot-mail"><a href="mailto:soporte@salvorapacks.com">soporte@salvorapacks.com</a></p>
             <p data-l="en">If you have a question about a pack, if a file won’t open, or if you bought something twice by accident, write to us and we’ll make it right under the policy below.</p>
             <p data-l="es">Si tienes una pregunta sobre un pack, si un archivo no se abre o si compraste algo dos veces por accidente, escríbenos y lo arreglamos según la política de abajo. ¿Ayuda en español? Escríbenos al mismo correo.</p>
@@ -3721,18 +3974,18 @@
 
         <div class="foot-legal">
           <div>
-            <h4><span data-l="en">Refund policy</span><span data-l="es">Política de reembolsos</span></h4>
+            <h4 role="heading" aria-level="3"><span data-l="en">Refund policy</span><span data-l="es">Política de reembolsos</span></h4>
             <p data-l="en">All sales are final. If a file is defective or does not work, we will repair it or replace it with a working copy at no cost. An accidental duplicate purchase is refunded. Nothing in this policy limits any legal right you have as a buyer.</p>
             <p class="es" data-l="es">Las ventas son finales. Si un archivo es defectuoso o no funciona, lo reparamos o lo cambiamos por una copia que funcione sin coste. Una compra duplicada por accidente se reembolsa. Ningún derecho legal del comprador se limita.</p>
           </div>
           <div>
-            <h4><span data-l="en">Licensing</span><span data-l="es">Licencias</span></h4>
+            <h4 role="heading" aria-level="3"><span data-l="en">Licensing</span><span data-l="es">Licencias</span></h4>
             <p data-l="en">The Essential Pack is published under <strong>CC BY 4.0</strong>. You can use it and share it freely, with attribution to SALVORA PACKS. Every other product carries a <strong>personal use license</strong>. Use them on your own devices, print the binders for your household, and keep them for good.</p>
             <p class="es" data-l="es">El Paquete Esencial se publica bajo <strong>CC BY 4.0</strong>. Puedes usarlo y compartirlo libremente, con atribución a SALVORA PACKS. Todo lo demás lleva una <strong>licencia de uso personal</strong>. Úsalos en tus propios dispositivos, imprime las carpetas para tu casa y quédate con ellos para siempre.</p>
           </div>
         </div>
 
-        <div class="foot-legal-links"><h4><span data-l="en">Legal</span><span data-l="es">Legal</span></h4><ul><li><a href="/terminos.html"><span data-l="en">Terms of sale and use</span><span data-l="es">Términos de venta y de uso</span></a></li><li><a href="/privacidad.html"><span data-l="en">Privacy policy</span><span data-l="es">Política de privacidad</span></a></li><li><a href="/reembolsos.html"><span data-l="en">Refund policy</span><span data-l="es">Política de reembolsos</span></a></li><li><a href="/licencias.html"><span data-l="en">Licenses</span><span data-l="es">Licencias</span></a></li><li><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></li><li><a href="/quien-esta-detras.html"><span data-l="en">Who is behind SALVORA PACKS</span><span data-l="es">Quién está detrás de SALVORA PACKS</span></a></li></ul></div>
+        <div class="foot-legal-links"><h4 role="heading" aria-level="3"><span data-l="en">Legal</span><span data-l="es">Legal</span></h4><ul><li><a href="/terminos.html"><span data-l="en">Terms of sale and use</span><span data-l="es">Términos de venta y de uso</span></a></li><li><a href="/privacidad.html"><span data-l="en">Privacy policy</span><span data-l="es">Política de privacidad</span></a></li><li><a href="/reembolsos.html"><span data-l="en">Refund policy</span><span data-l="es">Política de reembolsos</span></a></li><li><a href="/licencias.html"><span data-l="en">Licenses</span><span data-l="es">Licencias</span></a></li><li><a href="/aviso-salud-emergencias.html"><span data-l="en">Health and emergency notice</span><span data-l="es">Aviso de salud y emergencias</span></a></li><li><a href="/quien-esta-detras.html"><span data-l="en">Who is behind SALVORA PACKS</span><span data-l="es">Quién está detrás de SALVORA PACKS</span></a></li></ul></div>
         <div class="foot-bottom">
           <p>© <span id="year">2026</span> <span data-l="en">SALVORA PACKS. All rights reserved.</span><span data-l="es">SALVORA PACKS. Todos los derechos reservados.</span></p>
           <p><span data-l="en">Checked line by line against official sources · Works offline · No accounts · No DRM</span><span data-l="es">Revisado línea por línea contra las fuentes oficiales · Funciona sin conexión · Sin cuentas · Sin DRM</span></p>
@@ -4678,7 +4931,8 @@
         try {
           gl = cv.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true, depth: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
         } catch (err) { gl = null; }
-        if (!gl) return;
+        var noGl = function () { document.documentElement.classList.remove("sv-gl"); };
+        if (!gl) { noGl(); return; }
 
         var VS = [
           "attribute vec3 aP; attribute vec3 aN;",
@@ -4714,10 +4968,10 @@
           return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null;
         };
         var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-        if (!vs || !fs) return;
+        if (!vs || !fs) { noGl(); return; }
         var pr = gl.createProgram();
         gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { noGl(); return; }
 
         /* Geometría: estrella de ocho puntas facetada por delante y por detrás,
            con un aro fino como el de una brújula. */
@@ -4810,7 +5064,7 @@
           gl.drawArrays(gl.TRIANGLES, 0, count);
           if (first) {
             first = false;
-            if (gl.getError() !== gl.NO_ERROR) { cv.remove(); return; }
+            if (gl.getError() !== gl.NO_ERROR) { cv.remove(); noGl(); return; }
             host.classList.add("gl-on");
           }
           raf = requestAnimationFrame(draw);
@@ -4822,7 +5076,7 @@
           new IntersectionObserver(function (es) { seen = es[0].isIntersecting; go(); }, { threshold: 0 }).observe(hero);
         }
         document.addEventListener("visibilitychange", go);
-        cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (raf) cancelAnimationFrame(raf); raf = 0; seen = false; host.classList.remove("gl-on"); });
+        cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (raf) cancelAnimationFrame(raf); raf = 0; seen = false; host.classList.remove("gl-on"); noGl(); });
         if (fine) {
           hero.addEventListener("pointermove", function (e) {
             tx = (e.clientX / window.innerWidth - 0.5) * 2; ty = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -5059,6 +5313,35 @@
           });
           b.addEventListener("pointerleave", function () { b.style.translate = ""; });
         });
+      })();
+
+      /* La marquesina de portadas acelera un poco cuando haces scroll rápido y vuelve sola
+         a su paso normal, como en las webs con más vida. Sin movimiento reducido, nada. */
+      (function () {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var grid = document.querySelector(".covers-grid");
+        if (!grid || !grid.getAnimations) return;
+        var rate = 1, target = 1, lastY = window.scrollY, lastT = 0, running = false;
+        var anims = function () {
+          if (!grid.classList.contains("is-marquee")) return [];
+          return Array.prototype.concat.apply([], Array.prototype.map.call(grid.querySelectorAll(".cv-track"), function (t) { return t.getAnimations(); }));
+        };
+        var step = function () {
+          target += (1 - target) * 0.06;
+          rate += (target - rate) * 0.18;
+          anims().forEach(function (a) { a.playbackRate = rate; });
+          if (Math.abs(rate - 1) > 0.01 || Math.abs(target - 1) > 0.01) requestAnimationFrame(step);
+          else { anims().forEach(function (a) { a.playbackRate = 1; }); rate = target = 1; running = false; }
+        };
+        window.addEventListener("scroll", function () {
+          var now = performance.now(), y = window.scrollY;
+          if (lastT && now - lastT < 200) {
+            var v = Math.abs(y - lastY) / Math.max(16, now - lastT);
+            target = Math.min(4, Math.max(target, 1 + v * 1.6));
+            if (!running) { running = true; requestAnimationFrame(step); }
+          }
+          lastY = y; lastT = now;
+        }, { passive: true });
       })();
     </script>
   </body>
