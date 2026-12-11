@@ -1126,6 +1126,34 @@
         .menu-btn { padding: 6px 9px; font-size: 14.5px; }
         .theme-btn { padding: 6px; }
       }
+      /* Teléfonos de 375 px o menos: el nombre no cabía y se metía debajo del botón Menú. */
+      @media (max-width: 380px) {
+        .header-in { gap: 6px; }
+        .brand { gap: 6px; }
+        .brand::before { width: 20px; height: 20px; }
+        .brand-name { font-size: 13.5px; letter-spacing: 0.05em; }
+      }
+      @media (max-width: 340px) {
+        .brand::before { display: none; }
+        .brand-name { font-size: 12px; letter-spacing: 0.02em; }
+      }
+      /* Tableta y portátil estrecho (621 a 1179 px): el menú completo no cabe en una línea,
+         se montaba sobre el nombre y el botón del Paquete Esencial se partía en tres líneas.
+         Hasta 1179 px se usa el botón Menú, igual que en el teléfono. */
+      @media (min-width: 621px) and (max-width: 1179px) {
+        header.site { overflow: visible; }
+        .header-in { position: relative; }
+        .menu-btn { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; }
+        nav.main {
+            display: none; position: absolute; top: 100%; left: 0; right: 0;
+            background: var(--ink-deep); border-bottom: 1px solid var(--line);
+            flex-direction: column; align-items: stretch; padding: 10px 24px 18px; gap: 2px;
+          }
+        nav.main.open { display: flex; }
+        nav.main a { padding: 11px 10px; }
+        nav.main a.nav-cta { margin-left: 0; margin-top: 8px; text-align: center; }
+        nav.main a:not(.nav-cta)::after { display: none; }
+      }
       @media (min-width: 621px) {
         nav.main a:not(.nav-cta) { position: relative; }
         nav.main a:not(.nav-cta)::after {
@@ -1141,6 +1169,14 @@
            de la cabecera no se parten en dos líneas. */
         nav.main a { white-space: nowrap; flex: none; padding-left: 10px; padding-right: 10px; }
         nav.main a.nav-cta { padding-left: 16px; padding-right: 16px; }
+      }
+      @media (min-width: 1180px) {
+        /* En español los enlaces son más largos y el menú se montaba sobre «PACKS». */
+        .brand { flex: none; }
+        html.lang-es nav.main { gap: 2px; }
+        html.lang-es nav.main a { font-size: 14px; }
+        html.lang-es nav.main a:not(.nav-cta) { padding-left: 7px; padding-right: 7px; }
+        html.lang-es nav.main a.nav-cta { padding-left: 12px; padding-right: 12px; margin-left: 4px; }
       }
 
       /* ---------- Portada ---------- */
@@ -2102,7 +2138,7 @@
          Con «reducir movimiento» no se mueve nada y la estrella se queda en su dibujo fijo. */
 
       /* Tipografía de revista: vale siempre, con y sin movimiento. */
-      h1, h2, .card h3, .sec-kicker { text-wrap: balance; }
+      h1, h2, .card h3, .sec-kicker, .hero-voice { text-wrap: balance; }
       .hero-lede, .hero-lede-es, .card .desc, .block p { text-wrap: pretty; }
       .price, .price-big { font-variant-numeric: lining-nums tabular-nums; }
       /* El botón de compra de la tarjeta no se parte en dos líneas en teléfonos estrechos. */
@@ -2119,6 +2155,16 @@
       /* En ordenador la estrella pasa por delante de la esquina de la ilustración, como un sello. */
       @media (min-width: 961px) { .hero-star.gl-on { z-index: 2; top: 10px; right: 8px; width: 270px; height: 270px; } }
       .hero-star.gl-on svg { opacity: 0; }
+      /* En teléfono la estrella en 3D se dibuja con fuerza y tapaba el titular:
+         se queda pequeña en la esquina, junto a la primera línea, y detrás del texto. */
+      @media (max-width: 620px) {
+        .hero-star.gl-on { z-index: 0; top: 2px; right: 4px; width: 92px; height: 92px; }
+        .hero:has(.hero-star.gl-on) .hero-voice { padding-right: 84px; }
+      }
+      @media (min-width: 621px) and (max-width: 960px) {
+        .hero-star.gl-on { z-index: 0; top: 14px; right: 20px; width: 140px; height: 140px; }
+        .hero:has(.hero-star.gl-on) .hero-voice, .hero:has(.hero-star.gl-on) h1 { padding-right: 150px; }
+      }
       .hero-star.gl-on::before {
           content: ""; position: absolute; inset: 14%; border-radius: 50%; pointer-events: none;
           background: radial-gradient(closest-side, rgba(230, 200, 119, 0.34), rgba(230, 200, 119, 0) 72%);
@@ -2154,17 +2200,11 @@
           .hero-ctas .btn { transition-property: translate, transform, box-shadow, background, color, border-color; transition-duration: 0.35s; transition-timing-function: var(--ease-out); }
         }
 
-        /* Escenario 3D para el movimiento al bajar: profundidad y bisagras.
+        /* Escenario 3D para el movimiento al bajar. Solo en piezas pequeñas: una perspectiva
+           puesta en un bloque alto (la rejilla de tarjetas, una sección entera) proyecta las
+           piezas lejos de su sitio y en iPhone montaba una tarjeta sobre la anterior.
            Lo usan tanto la versión de la hoja de estilos como el respaldo en código. */
-        .grid { perspective: 1600px; }
-        .grid > .card, .compare-scroll, .covers-grid img { transform-origin: 50% 100%; }
-        .covers-grid { perspective: 1200px; }
-        .nido-art, .inside-panel, .pause-page { perspective: 1300px; }
         .figures-in { perspective: 1000px; }
-        @media (min-width: 761px) {
-          section.block { perspective: 1800px; }
-          section.block > .wrap { transform-origin: 50% 0; }
-        }
         @media (min-width: 961px) {
           .hero-art { perspective: 1400px; }
           .hero-art img { transform-origin: 50% 0; }
@@ -2176,32 +2216,16 @@
           section.block .sec-kicker { animation: svxRise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
           section.block h2 { animation: svxRiseHead linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
 
-          .grid > .card { animation: svxCardIn linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
-
-          .covers-grid img {
-              animation: svxCoverUp linear both; animation-timeline: view();
-              animation-range: entry calc(var(--i, 0) * 2%) cover 42%;
-          }
-
-          /* Transición entre secciones: cada una entra desde el fondo con un leve giro
-             y se aleja al salir. En teléfono se hace pieza a pieza, para no mover bloques enormes. */
-          @media (min-width: 761px) {
-            section.block > .wrap {
-                animation: svxSecIn linear both, svxSecOut linear both; animation-timeline: view(), view();
-                animation-range: entry 0% entry 40%, exit 50% exit 100%;
-            }
-          }
-
-          /* Ilustraciones que giran en 3D mientras pasan por la pantalla. */
-          .nido-art img, .inside-panel img, .pause-page img {
-              animation: svxTurn linear both; animation-timeline: view(); animation-range: cover 0% cover 100%;
-          }
+          /* Las tarjetas, las portadas, las ilustraciones y las secciones enteras no van ligadas
+             al desplazamiento: entran con su aparición normal y luego se quedan quietas.
+             Una animación ligada al desplazamiento sigue viva mientras se ve la pieza, y en
+             Safari de iPhone eso dejaba portadas en blanco y tarjetas deformadas. */
 
           /* Cifras que se voltean al entrar, iconos de confianza que giran sobre sí mismos
-             y la tabla de comparación que se levanta. */
+             y la tabla de comparación que se levanta. Son texto y dibujos, sin fotos. */
           .figure { animation: svxFlip linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
           .trust-item svg { animation: svxSpinIn linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
-          .compare-scroll { animation: svxCardIn linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+          .compare-scroll { animation: svxLift linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
 
           /* Al salir del arranque, el texto sube y la ilustración se inclina hacia el fondo. Solo en ordenador. */
           @media (min-width: 961px) {
@@ -2213,11 +2237,7 @@
 
       @keyframes svxRise { from { opacity: 0; translate: 0 18px; } }
       @keyframes svxRiseHead { from { opacity: 0.15; translate: 0 34px; } }
-      @keyframes svxCardIn { from { rotate: x 13deg; translate: 0 34px; } }
-      @keyframes svxCoverUp { from { rotate: x 34deg; translate: 0 22px; scale: 0.94; } }
-      @keyframes svxSecIn { from { rotate: x 5deg; translate: 0 48px; } }
-      @keyframes svxSecOut { to { scale: 0.972; opacity: 0.78; } }
-      @keyframes svxTurn { from { rotate: y 16deg; } 50% { rotate: y 0deg; } to { rotate: y -12deg; } }
+      @keyframes svxLift { from { translate: 0 34px; } }
       @keyframes svxFlip { from { rotate: y -72deg; } }
       @keyframes svxSpinIn { from { rotate: y 180deg; scale: 0.7; } }
       @keyframes svxHeroText { to { opacity: 0.3; translate: 0 -36px; } }
@@ -4340,20 +4360,7 @@
         /* g da el avance de cada tramo de la línea de tiempo «view()», de 0 a 1. */
         add("section.block .sec-kicker", function (g) { var p = g.entry(0, 0.55); return [null, "0 " + px(18 * (1 - p)), null, p]; });
         add("section.block h2", function (g) { var p = g.entry(0, 0.7); return [null, "0 " + px(34 * (1 - p)), null, 0.15 + 0.85 * p]; });
-        add(".grid > .card", function (g) { var p = g.entry(0, 0.75); return ["x " + (13 * (1 - p)).toFixed(2) + "deg", "0 " + px(34 * (1 - p)), null, null]; });
-        add(".compare-scroll", function (g) { var p = g.entry(0, 0.6); return ["x " + (13 * (1 - p)).toFixed(2) + "deg", "0 " + px(34 * (1 - p)), null, null]; });
-        add(".covers-grid img", function (g, it) {
-          var s = it.i * 0.02 * g.m, e = 0.42 * (g.V + g.H), p = cl((g.V - g.top - s) / (e - s));
-          return ["x " + (34 * (1 - p)).toFixed(2) + "deg", "0 " + px(22 * (1 - p)), (0.94 + 0.06 * p).toFixed(4), null];
-        });
-        add("section.block > .wrap", function (g) {
-          var a = g.entry(0, 0.4), b = g.exit(0.5, 1);
-          return ["x " + (5 * (1 - a)).toFixed(2) + "deg", "0 " + px(48 * (1 - a)), (1 - 0.028 * b).toFixed(4), 1 - 0.22 * b];
-        }, 1);
-        add(".nido-art img, .inside-panel img, .pause-page img", function (g) {
-          var c = g.cover(0, 1), r = c < 0.5 ? 16 * (1 - 2 * c) : -12 * (2 * c - 1);
-          return ["y " + r.toFixed(2) + "deg", null, null, null];
-        });
+        add(".compare-scroll", function (g) { var p = g.entry(0, 0.6); return [null, "0 " + px(34 * (1 - p)), null, null]; });
         add(".figure", function (g) { var p = g.entry(0, 0.8); return ["y " + (-72 * (1 - p)).toFixed(2) + "deg", null, null, null]; });
         add(".trust-item svg", function (g) { var p = g.entry(0.1, 0.9); return ["y " + (180 * (1 - p)).toFixed(2) + "deg", null, (0.7 + 0.3 * p).toFixed(4), null]; });
         add(".hero-in > div", function (g) { var p = g.exit(0, 0.9); return [null, "0 " + px(-36 * p), null, 1 - 0.7 * p]; }, 2);
