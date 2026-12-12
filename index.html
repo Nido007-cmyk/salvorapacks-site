@@ -4033,16 +4033,37 @@
         var btn = document.getElementById("menuBtn");
         var nav = document.getElementById("mainNav");
         if (btn && nav) {
-          btn.addEventListener("click", function () {
-            var open = nav.classList.toggle("open");
+          var isOpen = function () { return nav.classList.contains("open"); };
+          var setOpen = function (open, focusBtn) {
+            nav.classList.toggle("open", open);
             btn.setAttribute("aria-expanded", open ? "true" : "false");
-          });
+            if (!open && focusBtn) btn.focus();
+          };
+          btn.addEventListener("click", function () { setOpen(!isOpen()); });
+          /* Un enlace del menú lo cierra aunque el toque caiga en el texto
+             de dentro (los enlaces con dos idiomas llevan un span). */
           nav.addEventListener("click", function (e) {
-            if (e.target.tagName === "A") {
-              nav.classList.remove("open");
-              btn.setAttribute("aria-expanded", "false");
-            }
+            if (e.target.closest && e.target.closest("a")) setOpen(false);
           });
+          /* Tocar o pulsar fuera del menú lo cierra: el resto de la página,
+             los botones de idioma y de tema incluidos. */
+          document.addEventListener("pointerdown", function (e) {
+            if (isOpen() && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+          }, { passive: true });
+          document.addEventListener("keydown", function (e) {
+            if (isOpen() && (e.key === "Escape" || e.key === "Esc")) setOpen(false, true);
+          });
+          /* Al salir del menú con el tabulador también se cierra. */
+          nav.addEventListener("focusout", function (e) {
+            var to = e.relatedTarget;
+            if (isOpen() && to && !nav.contains(to) && to !== btn) setOpen(false);
+          });
+          window.addEventListener("hashchange", function () { if (isOpen()) setOpen(false); });
+          /* Si la ventana crece hasta el menú de escritorio, no queda abierto por debajo. */
+          var wide = window.matchMedia("(min-width: 1180px)");
+          var onWide = function () { if (wide.matches && isOpen()) setOpen(false); };
+          if (wide.addEventListener) wide.addEventListener("change", onWide);
+          else if (wide.addListener) wide.addListener(onWide);
         }
 
         /* The header keeps one fixed height at every scroll position, so
