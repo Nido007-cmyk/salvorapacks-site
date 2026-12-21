@@ -14,7 +14,7 @@
     font-family:"Andika","Baloo 2","Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",Verdana,Geneva,sans-serif;
     background:radial-gradient(1200px 600px at 50% -10%, #fffdf6 0%, #fff8ec 55%, #fdeed3 100%); background-color:var(--cream); min-height:100vh;}
   header{position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; gap:8px;
-    padding:10px 14px; background:rgba(255,255,255,.96); border-bottom:4px solid var(--gold); box-shadow:0 3px 14px rgba(31,42,68,.10);}
+    padding:10px 14px; background:#fff; border-bottom:4px solid var(--gold); box-shadow:0 3px 14px rgba(31,42,68,.10);}
   header .brand{font-weight:bold; font-size:18px; letter-spacing:.3px; flex:1; min-width:0;}
   .hbtn{font-size:18px; font-weight:bold; padding:10px 14px; border-radius:14px; border:3px solid var(--ink); background:#fff; color:var(--ink);
     cursor:pointer; min-height:52px; box-shadow:0 3px 0 rgba(31,42,68,.25);}
@@ -46,10 +46,12 @@
   .btn.back{flex:0 1 auto; min-width:128px; background:#fff; box-shadow:0 5px 0 #d9c48d, 0 10px 18px rgba(31,42,68,.12);}
   .controls .btn.next{flex:1;}
   #v-chapter.narrating .controls{opacity:.55;}
-  /* Panel de preguntas en flujo bajo el arte; la Luz de bolsillo en su esquina. */
-  .panelwrap{position:relative; margin-top:48px;}
+  /* Panel de preguntas en flujo bajo el arte; la Luz de bolsillo en su propia
+     fila del flujo, encima del panel y sin montarse en él (regla del dueño,
+     2026-12-21: el libro no debe tener nada overlay). */
+  .panelwrap{margin-top:14px;}
   .panelwrap .bubble{margin-top:0;}
-  .pocket-corner{position:absolute; top:-48px; right:10px; width:76px; height:76px; padding:0; border:none; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .pocket-corner{position:static; margin:0 6px 8px auto; width:76px; height:76px; padding:0; border:none; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center;}
   .luz-pocket{width:56px; height:56px; border-radius:50%; background:#fff2cf; border:3px solid var(--gold-dark); box-shadow:0 2px 6px rgba(31,42,68,.18); padding:5px; flex:0 0 auto;}
   .luz-pocket img{width:100%; height:100%; object-fit:cover; border-radius:50%;}
   .bubble{background:var(--card); border:4px solid var(--ink); border-radius:26px; padding:16px 18px; font-size:24px; line-height:1.45;
@@ -165,8 +167,10 @@
      es una tarjeta de cuento: la ilustración de portada del
      capítulo (3:2, su formato nativo) manda a todo el ancho; el
      título vive en una banda limpia bajo la imagen, nunca sobre
-     el arte; la insignia numerada es una pegatina en la esquina
-     superior izquierda, sobre la ilustración, con anillo blanco;
+     el arte; la insignia numerada vive en la banda, a la izquierda del
+     título, en su propio hueco del flujo, sin montarse sobre la
+     ilustración ni sobre el texto (regla del dueño, 2026-12-21:
+     el libro no debe tener nada overlay);
      el estado es una etiqueta pequeña y consistente. Rejilla de
      una columna en teléfono estrecho y dos desde 600 px: nunca
      tres apretadas. La letra del título escala con el ancho
@@ -196,9 +200,10 @@
   .chap{position:relative; display:flex; flex-direction:column; align-items:stretch; gap:0; padding:0; overflow:hidden; border-radius:22px; min-height:0; min-width:0;}
   .chap .pic{display:block; line-height:0;}
   .chap .pic img{width:100%; aspect-ratio:3/2; object-fit:cover; display:block;}
-  .chap .n{position:absolute; top:10px; left:10px; flex:none; min-width:46px; width:auto; height:46px; padding:0 9px; white-space:nowrap; border-radius:999px; font-size:22px; border:3px solid #fff; box-shadow:0 2px 0 rgba(31,42,68,.30); z-index:2;}
-  .chap.practiced .n{border-color:#fff;}
-  .chap .tx{display:block; padding:12px 14px 14px; min-width:0;}
+  .chap .n{position:static; flex:0 0 auto; min-width:46px; width:auto; height:46px; padding:0 9px; white-space:nowrap; border-radius:999px; font-size:22px; border:3px solid var(--gold-dark); box-shadow:0 2px 0 rgba(31,42,68,.30); display:flex; align-items:center; justify-content:center;}
+  .chap.practiced .n{border-color:#1f7a6e;}
+  .chap .tx{display:flex; align-items:flex-start; gap:12px; padding:12px 14px 14px; min-width:0;}
+  .chap .tt{flex:1 1 auto; min-width:0; display:block;}
   .chap .t{font-size:clamp(20px, 3.4vw, 26px); overflow-wrap:break-word; hyphens:manual;}
   .chap .m{display:inline-block; margin-top:9px; padding:3px 12px; border-radius:999px; background:var(--cream); border:2px solid var(--gold-dark); color:var(--ink); font-size:14px; font-weight:bold; overflow-wrap:break-word; hyphens:manual;}
   .chap.practiced .m{background:#dff5ee; border-color:var(--teal);}
@@ -308,15 +313,19 @@ function renderHome(){
     var pr = !!PROG.practiced[c.id], rd = !!PROG.read[c.id];
     var b = el('button', {'class':'chap' + (pr ? ' practiced' : ''), onclick:function(){ openChapter(c.id); }});
     /* Rediseño de la parrilla (2026-11-15): la portada del capítulo
-       manda como imagen de su tarjeta; la insignia va en su esquina
-       y el título en la banda limpia bajo la imagen. */
+       manda como imagen de su tarjeta; el título va en la banda limpia
+       bajo la imagen y la insignia en esa banda, a su izquierda, en su
+       hueco del flujo (cura overlay del 2026-12-21). */
     var key = 'c' + (c.id < 10 ? '0' : '') + c.id + '-portada';
     var pic = el('span', {'class':'pic'});
     var img = el('img', {alt:'', src:art(key)}); img.setAttribute('data-slot', key);
     pic.appendChild(img); b.appendChild(pic);
-    b.appendChild(txt('span', {'class':'n'}, String(c.id)));
-    var t = el('span', {'class':'tx'}); t.appendChild(txt('div', {'class':'t'}, tr(c.title)));
-    t.appendChild(txt('div', {'class':'m'}, pr ? ui('markPracticed') + (PROG.practicedLevel[c.id] ? ' · ' + ui(PROG.practicedLevel[c.id] === 'lg' ? 'markLevelLg' : 'markLevelSm') : '') : (rd ? ui('markRead') : ui('markNew'))));
+    var t = el('span', {'class':'tx'});
+    t.appendChild(txt('span', {'class':'n'}, String(c.id)));
+    var tt = el('span', {'class':'tt'});
+    tt.appendChild(txt('div', {'class':'t'}, tr(c.title)));
+    tt.appendChild(txt('div', {'class':'m'}, pr ? ui('markPracticed') + (PROG.practicedLevel[c.id] ? ' · ' + ui(PROG.practicedLevel[c.id] === 'lg' ? 'markLevelLg' : 'markLevelSm') : '') : (rd ? ui('markRead') : ui('markNew'))));
+    t.appendChild(tt);
     b.appendChild(t); map.appendChild(b);
   });
   v.appendChild(map);
@@ -342,15 +351,16 @@ function openChapter(id){ stopSpeech(); CH = BOOK.chapters.filter(function(c){ r
 function K(k){ return 'c' + (CH.id < 10 ? '0' : '') + CH.id + '/' + k; }
 function slot(s){ return 'c' + (CH.id < 10 ? '0' : '') + CH.id + '-' + s; }
 function pocketBtn(label, onclick, id){ var b = el('button', {'class':'btn listen row', onclick:onclick}); if(id) b.id = id; b.appendChild(el('span', {'class':'luz-pocket'}, '<img alt="" src="' + ART['luz'] + '">')); b.appendChild(txt('span', null, label)); b.appendChild(txt('span', {'aria-hidden':'true'}, '🔊')); return b; }
-/* Repetir la narración: la Luz de bolsillo en la esquina superior derecha del
-   panel de preguntas (56 px visibles dentro de un área de toque de 76 x 76),
-   nunca sobre el arte. */
+/* Repetir la narración: la Luz de bolsillo en su propia fila del flujo,
+   encima del panel de preguntas y a su derecha (56 px visibles dentro de un
+   área de toque de 76 x 76), sin montarse sobre el panel ni sobre el arte
+   (regla del dueño, 2026-12-21: nada overlay). */
 function pocketCorner(onclick){
   var b = el('button', {'class':'pocket-corner', 'aria-label':ui('listen'), onclick:onclick});
   b.appendChild(el('span', {'class':'luz-pocket'}, '<img alt="" src="' + ART['luz'] + '">'));
   return b;
 }
-function panelWrap(bub, onclick){ var w = el('div', {'class':'panelwrap'}); w.appendChild(bub); w.appendChild(pocketCorner(onclick)); return w; }
+function panelWrap(bub, onclick){ var w = el('div', {'class':'panelwrap'}); w.appendChild(pocketCorner(onclick)); w.appendChild(bub); return w; }
 /* Barra de controles de la pantalla: Atrás a la izquierda y Seguir a la
    derecha, en su barra separada del borde. Seguir nace desactivado y showEl
    lo activa solo cuando la pantalla está completa. */
@@ -1086,11 +1096,14 @@ loadProg(); setLang('es');
       var id = nc.id, pr = !!PROG.practiced[id], rd = !!PROG.read[id], own = id === OWN;
       var b = el('button', {'class':'chap' + (pr ? ' practiced' : '') + (own ? ' here' : ''),
         onclick:(function(id, own){ return function(){ if(own) openChapter(id); else location.href = fileFor(id) + '#cap'; }; })(id, own)});
-      b.appendChild(txt('span', {'class':'n'}, String(id)));
-      var t = el('span'); t.appendChild(txt('div', {'class':'t'}, tr(nc.title)));
+      var t = el('span', {'class':'tx'});
+      t.appendChild(txt('span', {'class':'n'}, String(id)));
+      var tt = el('span', {'class':'tt'});
+      tt.appendChild(txt('div', {'class':'t'}, tr(nc.title)));
       var mark = pr ? ui('markPracticed') + (PROG.practicedLevel[id] ? ' · ' + ui(PROG.practicedLevel[id] === 'lg' ? 'markLevelLg' : 'markLevelSm') : '') : (rd ? ui('markRead') : ui('markNew'));
       if(own) mark += ' · ' + tr(STR.here);
-      t.appendChild(txt('div', {'class':'m'}, mark));
+      tt.appendChild(txt('div', {'class':'m'}, mark));
+      t.appendChild(tt);
       b.appendChild(t); map.appendChild(b);
     });
     v.appendChild(map);
