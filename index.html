@@ -2693,6 +2693,32 @@
         h2 .swi { transform: none; transition: none; }
         .sv-intro, .sv-cursor { display: none !important; }
       }
+    
+      /* ---------- 2026-12-21 · la página en el teléfono ----------
+         Medía 47.800 px de alto a 390 de ancho y se salía 13 px a la derecha. */
+      .grid > *, .card { min-width: 0; }
+      .card-foot { flex-wrap: wrap; row-gap: 10px; }
+      .sv-filtros + .block { padding-top: 30px !important; }
+      #packs .sec-head .catalog-promise { margin-top: 16px; }
+      #packs .sec-head p + p:not(.es) { margin-top: 12px; }
+      /* Lo que está lejos no se pinta hasta que se acerca. */
+      #packs .card, #binders .card, #etsy .card { content-visibility: auto; contain-intrinsic-size: auto 520px; }
+      .sv-mas { display: none; }
+      button.btn { font-family: inherit; }
+      .q-nav { display: none; }
+      @media (max-width: 620px) {
+        /* La prueba, de una en una. Sin JavaScript no hay prueba, así que nada se pierde. */
+        .q-pasos .q-card:not(.q-ahora) { display: none; }
+        .q-pasos .q-card { min-height: 168px; }
+        .q-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 4px; }
+        .q-nav button { min-height: 44px; padding: 8px 14px; border: 0; background: none; color: var(--gold); font: inherit; font-weight: 700; cursor: pointer; }
+        .q-nav button[disabled] { opacity: 0.35; cursor: default; }
+        /* El catálogo empieza corto y se abre con un toque. */
+        .sv-resumida .sv-resto { display: none; }
+        .sv-mas { display: flex; width: 100%; justify-content: center; margin-top: 18px; }
+        .sv-mas[hidden] { display: none; }
+      }
+      @media print { #packs .card, #binders .card, #etsy .card { content-visibility: visible; } .q-nav, .sv-mas { display: none !important; } .q-pasos .q-card:not(.q-ahora), .sv-resumida .sv-resto { display: block !important; } }
     </style>
     <script>
       try {
@@ -2890,6 +2916,10 @@
             <div class="quiz-bar" aria-hidden="true"><i id="quizBarFill"></i></div>
             <form class="quiz-form" id="quizForm">
               <div id="quizQuestions"></div>
+              <div class="q-nav" id="quizNav">
+                <button type="button" id="quizPrev"><span data-l="en">Back</span><span data-l="es">Anterior</span></button>
+                <button type="button" id="quizNext"><span data-l="en">Next</span><span data-l="es">Siguiente</span></button>
+              </div>
               <div class="quiz-actions">
                 <button class="btn btn-gold" type="submit" id="quizSee">See my list</button>
                 <button class="btn btn-ghost" type="button" id="quizClear">Clear my answers</button>
@@ -3075,7 +3105,7 @@
                   <th scope="row"><span data-l="en">Languages</span><span data-l="es">Idiomas</span></th>
                   <td data-label="Essential Pack" data-label-en="Essential Pack" data-label-es="Paquete Esencial">English · Español · Português</td>
                   <td data-label="A single pack" data-label-en="A single pack" data-label-es="Un solo pack"><span data-l="en">English · Español · Português on Home Emergencies, Natural Disasters, Heat &amp; Desert and Pets; English · Español on the other packs</span><span data-l="es">Inglés, español y portugués en Emergencias en casa, Desastres naturales, Calor y desierto y Mascotas; inglés y español en los demás packs</span></td>
-                  <td data-label="The Complete Collection" data-label-en="The Complete Collection" data-label-es="La Colección completa" class="hot"><span data-l="en">English · Español · Português (the Repairs, Elder Care, Food Preservation, Hurricanes, Roadside Emergencies and Dry Climate Gardening packs: EN · ES)</span><span data-l="es">Inglés, español y portugués (los packs de Reparaciones, Cuidado de mayores, Conservación de alimentos, Huracanes, Emergencias en carretera y Huerta en clima seco: EN · ES)</span></td>
+                  <td data-label="The Complete Collection" data-label-en="The Complete Collection" data-label-es="La Colección completa" class="hot"><span data-l="en">English · Español · Português (the Repairs, Elder Care, Food Preservation, Hurricanes, Roadside Emergencies, Dry Climate Gardening and Extreme Cold and Snow packs: EN · ES)</span><span data-l="es">Inglés, español y portugués (los packs de Reparaciones, Cuidado de mayores, Conservación de alimentos, Huracanes, Emergencias en carretera, Huerta en clima seco y Frío extremo y nieve: EN · ES)</span></td>
                 </tr>
                 <tr>
                   <th scope="row"><span data-l="en">License</span><span data-l="es">Licencia</span></th>
@@ -3504,7 +3534,7 @@
             <p data-l="en">Binders you print and fill in by hand, each one with its guides. You print once, fill in the sheets, and the binder sits in a drawer. It needs no battery, no signal and no login.</p>
             <p class="es" data-l="es">Carpetas imprimibles y rellenables, cada una con sus guías. Se imprimen una vez y quedan en un cajón.</p>
             <p style="margin-top:16px"><a class="btn btn-ghost btn-sm" href="#etsy"><span data-l="en">See the seventeen listings on Etsy</span><span data-l="es">Mira los diecisiete anuncios en Etsy</span></a></p>
-            <p style="margin-top:10px; font-size:14.5px; color:var(--text-faint)"><span data-l="en">The three planners, the Dementia Care Binder, the Small Business Binder and the Living Paycheck Budget spreadsheet at the end of the Etsy section also sell here on Gumroad: the second button on each of their cards.</span><span data-l="es">Los tres planificadores, la Carpeta de demencia, la Carpeta de la pequeña empresa y la hoja de cálculo Presupuesto vivo, al final de la sección de Etsy, también se venden aquí en Gumroad: es el segundo botón de cada una de sus tarjetas.</span></p>
+            <p style="margin-top:10px; font-size:14.5px; color:var(--text-faint)"><span data-l="en">The planners, log kits and the other binders are further down, each with its Etsy and its Gumroad button.</span><span data-l="es">Los planificadores, los kits de registro y las demás carpetas están más abajo, cada uno con su botón de Etsy y el de Gumroad.</span></p>
           </div>
           <div class="grid">
             <article class="card reveal" data-tipo="plantillas" data-tema="emergencias">
@@ -3598,8 +3628,8 @@
           <div class="sec-head reveal">
             <p class="sec-kicker"><span data-l="en">The Etsy shop</span><span class="lg-sep"> · </span><span data-l="es">La tienda de Etsy</span></p>
             <h2><span data-l="en">Our binders and planners live on Etsy</span><span data-l="es">Nuestras carpetas y planificadores viven en Etsy</span></h2>
-            <p data-l="en">Our thirteen printable binders and planners, the Self-Employed Driver Daily Log Kit, the Market Stall and Mobile Vendor Daily Log Kit, the Small Contractor Job Site Logbook Kit, and the Living Paycheck Budget spreadsheet, also live in our Etsy shop: six binders with their verified guides, three planners that also sell here on Gumroad, the Dementia Care Binder, which also sells here on Gumroad, the Small Business Binder, which also sells here on Gumroad, the Off to College Binder, which also sells here on Gumroad, the Divorce and Custody Paperwork Binder, which also sells here on Gumroad, the Self-Employed Driver Log Kit, which also sells here on Gumroad, the Market Stall and Mobile Vendor Daily Log Kit, which also sells here on Gumroad, the Small Contractor Job Site Logbook Kit, which also sells here on Gumroad, and the Living Paycheck Budget, which also sells here on Gumroad. The binders live on Gumroad too, and this page points to whichever shop you choose. Same files, same prices, same checked lines. Some households simply prefer Etsy, and we are glad to meet you there. Each card shows the exact title of its listing on Etsy.</p>
-            <p class="es" data-l="es">Nuestras trece carpetas y planificadores imprimibles, el Kit del conductor por cuenta propia, el Kit del puesto y la venta ambulante, el Cuaderno de obra del contratista chico, y la hoja de cálculo Presupuesto vivo, también viven en nuestra tienda de Etsy: seis carpetas con sus guías verificadas, tres planificadores que también se venden aquí en Gumroad, la Carpeta de demencia, que también se vende aquí en Gumroad, la Carpeta de la pequeña empresa, que también se vende aquí en Gumroad, la Carpeta para la universidad, que también se vende aquí en Gumroad, la Carpeta de divorcio y custodia, que también se vende aquí en Gumroad, el Kit del conductor, que también se vende aquí en Gumroad, el Kit del puesto, que también se vende aquí en Gumroad, el Cuaderno de obra, que también se vende aquí en Gumroad, y el Presupuesto vivo, que también se vende aquí en Gumroad. Las carpetas también viven en Gumroad, y esta página enlaza a la tienda que prefieras. Los mismos archivos, los mismos precios y las mismas líneas revisadas. Cada tarjeta muestra el título exacto de su anuncio en Etsy.</p>
+            <p data-l="en">Every binder, planner and log kit is in both shops: on Etsy and on Gumroad. Same files, same prices, same checked lines. Buy where you feel at home. Each card shows the exact title of its Etsy listing.</p>
+            <p class="es" data-l="es">Cada carpeta, planificador y kit de registro está en las dos tiendas: en Etsy y en Gumroad. Los mismos archivos, los mismos precios y las mismas líneas revisadas. Compra donde te sientas en casa. Cada tarjeta muestra el título exacto de su anuncio en Etsy.</p>
             <div class="etsy-head-cta">
               <a class="btn btn-gold" href="https://www.etsy.com/shop/salvorapacks"><span data-l="en">Visit the Etsy shop</span><span data-l="es">Visita la tienda de Etsy</span></a>
               <span style="color: var(--text-faint); font-size: 14.5px"><span data-l="en">salvorapacks on Etsy · Etsy handles checkout and delivery there</span><span data-l="es">salvorapacks en Etsy · Etsy se encarga del pago y la entrega allí</span></span>
@@ -4395,6 +4425,8 @@
                   fs.classList.add("pulse");
                 }
                 quizProgress();
+                if (quizPasoTeclado) return;
+                setTimeout(function () { if (quizPaso === i && i < 11) quizVe(i + 1, true); }, reduced ? 0 : 320);
               });
               lab.appendChild(inp);
               lab.appendChild(document.createTextNode(pair[1]));
@@ -4403,9 +4435,24 @@
             fs.appendChild(opts);
             quizBox.appendChild(fs);
           });
+          quizBox.classList.add("q-pasos");
+          if (quizPaso === null) { quizPaso = 0; while (quizPaso < 11 && quizAnswers[quizPaso]) quizPaso++; }
+          quizVe(quizPaso, false);
           quizProgress();
           var res = document.getElementById("quizResults");
           if (!res.hidden) quizShow();
+        }
+        /* En el teléfono se ve una pregunta cada vez (el estilo decide):
+           aquí solo se marca cuál toca. Al responder pasa a la siguiente. */
+        var quizPaso = null;
+        function quizVe(k, mueve) {
+          var cs = quizBox.children;
+          if (!cs.length) return;
+          quizPaso = Math.max(0, Math.min(cs.length - 1, k));
+          for (var c = 0; c < cs.length; c++) cs[c].classList.toggle("q-ahora", c === quizPaso);
+          document.getElementById("quizPrev").disabled = quizPaso === 0;
+          document.getElementById("quizNext").disabled = quizPaso === cs.length - 1;
+          if (mueve) { var f1 = cs[quizPaso].querySelector("input:checked") || cs[quizPaso].querySelector("input"); if (f1) f1.focus({ preventScroll: true }); }
         }
         function quizProgress() {
           var ui = QUIZ_UI[quizLang];
@@ -4479,8 +4526,14 @@
           document.getElementById("quizNote").textContent = ui.note;
           document.getElementById("quizResults").hidden = false;
         }
+        /* Con flechas se recorren las tres respuestas: ahí no se salta sola. */
+        var quizPasoTeclado = false;
         if (quizBox) {
           quizRender();
+          quizBox.addEventListener("keydown", function () { quizPasoTeclado = true; });
+          quizBox.addEventListener("pointerdown", function () { quizPasoTeclado = false; });
+          document.getElementById("quizPrev").addEventListener("click", function () { quizVe(quizPaso - 1, true); });
+          document.getElementById("quizNext").addEventListener("click", function () { quizVe(quizPaso + 1, true); });
           document.getElementById("langEn").addEventListener("click", function () { setPageLang("en"); });
           document.getElementById("langEs").addEventListener("click", function () { setPageLang("es"); });
           document.getElementById("quizForm").addEventListener("submit", function (e) {
@@ -4490,6 +4543,7 @@
           });
           document.getElementById("quizClear").addEventListener("click", function () {
             quizAnswers = {};
+            quizPaso = 0;
             try { window.localStorage.removeItem(QUIZ_STORE); } catch (e) {}
             document.getElementById("quizResults").hidden = true;
             quizRender();
@@ -4680,6 +4734,31 @@
               var sec = document.getElementById(id);
               if (sec) sec.style.display = sec.querySelectorAll("[data-tipo]:not(.filtro-oculta)").length ? "" : "none";
             });
+            /* En el teléfono, sin filtros, cada sección enseña cinco y un botón. */
+            var todo = estado.tipo === "todos" && estado.tema === "todos";
+            ["packs", "binders", "etsy"].forEach(function (id) {
+              var sec = document.getElementById(id);
+              var grid = sec && sec.querySelector(".grid");
+              if (!grid) return;
+              var cs = grid.querySelectorAll("[data-tipo]");
+              var b = sec.querySelector(".sv-mas");
+              if (!b && cs.length > 6) {
+                for (var c = 5; c < cs.length; c++) cs[c].classList.add("sv-resto");
+                b = document.createElement("button");
+                b.type = "button"; b.className = "btn btn-ghost sv-mas";
+                b.setAttribute("aria-expanded", "false");
+                b.innerHTML = '<span data-l="en">Show the other ' + (cs.length - 5) + '</span><span data-l="es">Ver los otros ' + (cs.length - 5) + '</span>';
+                b.addEventListener("click", function () {
+                  sec.setAttribute("data-abierta", "1"); grid.classList.remove("sv-resumida"); b.hidden = true;
+                  grid.querySelectorAll(".sv-resto").forEach(function (x) { x.classList.add("in"); });
+                  var a = grid.querySelector(".sv-resto a"); if (a) a.focus({ preventScroll: true });
+                });
+                grid.parentNode.insertBefore(b, grid.nextSibling);
+              }
+              var corta = !!b && todo && !sec.getAttribute("data-abierta");
+              grid.classList.toggle("sv-resumida", corta);
+              if (b) b.hidden = !corta;
+            });
             if (cuenta) {
               var libre = estado.tipo === "todos" && estado.tema === "todos";
               cuenta.textContent = "";
@@ -4713,13 +4792,15 @@
         var bar = document.getElementById("svBar");
         var hero = document.querySelector(".hero");
         if (bar && hero && "IntersectionObserver" in window) {
-          var visto = { hero: true, compra: false, pie: false }, cerrada = false;
-          var pone = function () { bar.classList.toggle("on", !cerrada && !visto.hero && !visto.compra && !visto.pie); };
+          var visto = { hero: true, prueba: false, compra: false, pie: false }, cerrada = false;
+          var pone = function () { bar.classList.toggle("on", !cerrada && !visto.hero && !visto.prueba && !visto.compra && !visto.pie); };
           var mira = function (el, clave) {
             if (!el) return;
             new IntersectionObserver(function (es) { visto[clave] = es[0].isIntersecting; pone(); }, { threshold: 0 }).observe(el);
           };
           mira(hero, "hero");
+          /* Quien está contestando la prueba no necesita una barra encima. */
+          mira(document.getElementById("ready"), "prueba");
           mira(document.querySelector("#collection .featured-buy"), "compra");
           mira(document.querySelector("footer.site"), "pie");
           var x = bar.querySelector(".sv-bar-x");
